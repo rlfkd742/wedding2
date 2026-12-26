@@ -3,7 +3,7 @@
 <!-- WEDDING INITIAL LOADING FIX START -->
 
 <script>
-document.documentElement.classList.add('wedding-preload');
+document.documentElement.classList.add('wedding-preload', 'envelope-locked');
 </script>
 
 
@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <!-- WEDDING SHARE PREVIEW END -->
 
 
-<style>html,body{background:#fdfcf9}html.wedding-preload main,html.wedding-preload #weddingMusicButton{visibility:hidden !important}</style>
+<style>html,body{background:#fdfcf9}html.envelope-locked,html.envelope-locked body{overflow:hidden}html.wedding-preload main,html.wedding-preload #weddingMusicButton{visibility:hidden !important}</style>
 <link rel="stylesheet"
 href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
 <link rel="stylesheet"
@@ -62,6 +62,33 @@ href="https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/static/woff2/SUIT.css">
 href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="style.css">
 </head><body><main>
+
+<section class="invitation-cover" id="invitationCover" aria-label="결혼 초대장 표지">
+  <div class="invitation-paper" id="invitationPaper">
+    <p class="cover-kicker">WITH LOVE · OUR WEDDING</p>
+    <div class="cover-names">
+      <span class="cover-person" id="coverGroom">홍기랑</span>
+      <span class="cover-amp">&amp;</span>
+      <span class="cover-person" id="coverBride">김진희</span>
+    </div>
+    <div class="cover-emblem" aria-hidden="true">K<i>J</i></div>
+    <div class="cover-details">
+      <div class="cover-date" id="coverDate">2027.03.13 · SAT · 17:30</div>
+      <div class="cover-venue" id="coverVenue">더 컨벤션 송파문정</div>
+      <div class="cover-hall" id="coverHall">그랜드볼룸</div>
+    </div>
+    <div class="cover-scroll">아래로 내려 초대장을 확인하세요</div>
+    <div class="vellum-wrap" id="vellumWrap" aria-hidden="true">
+      <div class="vellum-leaf vellum-left"></div>
+      <div class="vellum-leaf vellum-right"></div>
+    </div>
+    <button type="button" class="envelope-trigger" id="envelopeTrigger" aria-label="초대장 열기">
+      <span class="seal-position" aria-hidden="true"><span class="vellum-seal"><span class="seal-monogram">K<i>J</i></span></span></span>
+      <span class="envelope-hint">초대장 열기</span>
+    </button>
+  </div>
+</section>
+
 <section class="hero"><div class="hero-top"><span>THE WEDDING INVITATION</span><span>✦</span></div><div><h1 class="hero-title serif">Our<br><em>Wedding.</em></h1><div class="hero-frame"><div class="photo hero-photo" data-photo="main.jpg"><span class="photo-label">YOUR WEDDING PHOTO<br>photos/main.jpg</span></div></div></div><div class="hero-bottom"><p class="hero-names" id="names"></p><div class="hero-date" id="heroDate"></div><div class="scroll-cue">SCROLL TO EXPLORE</div></div></section>
 <section class="intro"><div class="reveal"><div class="kicker">A LOVE STORY</div><div class="symbol">❦</div><h2 class="serif">Together,<br>always.</h2><div class="hairline"></div><p id="message"></p><div class="hairline"></div><div class="quote serif">With love, we invite you.</div></div></section>
 <section class="date-section"><div class="reveal"><div class="kicker">SAVE THE DATE</div><div class="date-numeral" id="bigDate"></div><div class="date-year" id="year"></div><div class="date-detail" id="dateDetails"></div><div class="calendar-wrap"><div class="calendar-month" id="calendarMonth"></div><div class="calendar" id="calendar"></div></div><div class="countdown" id="countdown"></div></div></section>
@@ -1170,5 +1197,58 @@ rsvp.addEventListener('submit',async e=>{e.preventDefault();if(!rsvp.reportValid
 
 
 
+
+
+<script>
+/* TRANSLUCENT ENVELOPE — touch to open, then scroll the invitation. */
+(function () {
+  const root = document.documentElement;
+  const cover = document.getElementById('invitationCover');
+  const paper = document.getElementById('invitationPaper');
+  const trigger = document.getElementById('envelopeTrigger');
+  if (!cover || !paper || !trigger) { root.classList.remove('envelope-locked'); return; }
+  const config = window.WEDDING_CONFIG;
+  if (config) {
+    document.getElementById('coverGroom').textContent = config.groomName;
+    document.getElementById('coverBride').textContent = config.brideName;
+    const [y,m,d] = config.date.split('-').map(Number);
+    const day = ['SUN','MON','TUE','WED','THU','FRI','SAT'][new Date(y,m-1,d).getDay()];
+    document.getElementById('coverDate').textContent = config.date.replaceAll('-','.') + ' · ' + day + ' · ' + config.time;
+    document.getElementById('coverVenue').textContent = config.venue;
+    document.getElementById('coverHall').textContent = config.hall;
+  }
+  const emblem = paper.querySelector('.cover-emblem');
+  function positionSeal() {
+    const a = paper.getBoundingClientRect(), b = emblem.getBoundingClientRect();
+    paper.style.setProperty('--seal-y', ((b.top + b.height / 2 - a.top) / Math.max(1,a.height) * 100) + '%');
+  }
+  positionSeal();
+  window.addEventListener('resize', positionSeal);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(positionSeal);
+  if ('ResizeObserver' in window) new ResizeObserver(positionSeal).observe(paper);
+  const followingSections = [...document.querySelectorAll('main > section')].filter(el => el !== cover);
+  followingSections.forEach(el => { el.inert = true; });
+  let opening = false;
+  function finish() {
+    paper.classList.add('envelope-opened');
+    root.classList.remove('envelope-locked');
+    followingSections.forEach(el => { el.inert = false; });
+    if (document.activeElement === trigger || document.activeElement === document.body) {
+      cover.setAttribute('tabindex', '-1');
+      cover.focus({preventScroll:true});
+    }
+  }
+  trigger.addEventListener('click', () => {
+    if (opening) return;
+    opening = true;
+    const music = document.getElementById('weddingBGM');
+    if (music && music.paused) music.play().catch(() => {});
+    paper.classList.add('envelope-opening');
+    trigger.disabled = true;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
+    else setTimeout(finish, 930);
+  }, {once:true});
+})();
+</script>
 
 </body></html>

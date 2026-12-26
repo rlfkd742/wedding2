@@ -1052,7 +1052,7 @@ body.full-gallery-open {
   --dark: #302b27;
   --rule: #ded8ce;
   --serif: 'Cormorant Garamond', 'MaruBuri', Georgia, serif;
-  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.085'/%3E%3C/svg%3E");
+
 }
 html, body { background: #efede8; color: var(--ink); }
 html.wedding-preload, html.wedding-preload body {
@@ -1184,3 +1184,173 @@ h2 { color: var(--ink); font-size: clamp(43px, 11vw, 57px); }
   .hero-title .wedding-our, .hero-title em, .hero-frame,
   .hero-photo img, .hero-bottom, .hero-top { animation: none !important; }
 }
+
+/* WEDDING2 — cotton paper and translucent vellum gatefold */
+:root {
+  --paper: #fdfcf9;
+  --paper-white: #fffefa;
+  /* Multi-scale paper grain: uneven cotton fibres and shallow embossed relief. */
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.065 .13' numOctaves='4' seed='8' stitchTiles='stitch' result='height'/%3E%3CfeDiffuseLighting in='height' surfaceScale='2.7' diffuseConstant='1' lighting-color='%23fffdf8'%3E%3CfeDistantLight azimuth='225' elevation='48'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.44 .68' numOctaves='3' seed='12' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)' opacity='.26'/%3E%3Crect width='240' height='240' filter='url(%23g)' opacity='.12'/%3E%3C/svg%3E");
+}
+html.wedding-preload, html.wedding-preload body { background: #fdfcf9 !important; }
+main { background-color: var(--paper); }
+html.envelope-locked, html.envelope-locked body { overflow: hidden; overscroll-behavior: none; }
+html.envelope-locked .hero-top, html.envelope-locked .hero-title .wedding-our,
+html.envelope-locked .hero-title em, html.envelope-locked .hero-frame,
+html.envelope-locked .hero-photo img, html.envelope-locked .hero-bottom {
+  animation-play-state: paused !important;
+}
+html.envelope-locked #weddingMusicButton, html.envelope-locked #cinemaEffects {
+  visibility: hidden !important;
+}
+.invitation-cover {
+  --cover-ink:#3c3832;
+  position: relative; isolation: isolate; min-height: 100svh;
+  padding: max(18px, env(safe-area-inset-top)) 19px max(18px, env(safe-area-inset-bottom));
+  display: flex; align-items: stretch; justify-content: center;
+  background: #e9e7e1; color: var(--cover-ink); overflow: hidden;
+}
+.invitation-paper {
+  position: relative; isolation: isolate; display: grid;
+  grid-template-rows: auto 1fr auto 1fr auto auto;
+  align-items: center; justify-items: center; text-align: center;
+  width: 100%; min-height: calc(100svh - 36px);
+  padding: clamp(30px, 6vh, 64px) 25px 26px;
+  border-radius: 30px 30px 5px 5px;
+  background-color:#fffefa; background-image:var(--paper-grain);
+  border: 1px solid #f6f4ef; box-shadow: 0 10px 29px #42382b17;
+}
+.invitation-cover .cover-kicker {
+  margin: 0; color: #655e53; font-size: 10px; font-weight: 500;
+  letter-spacing: .27em; line-height: 1.8;
+}
+.cover-names { align-self: center; margin: 28px 0 23px; }
+.cover-person {
+  display: block; font-family: 'MaruBuri', 'Noto Serif KR', serif;
+  font-size: clamp(26px, 7.9vw, 36px); line-height: 1.5;
+  font-weight: 400; letter-spacing: .16em; padding-left: .16em;
+}
+.cover-amp {
+  display: block; color: #8e7d67; font-family: var(--serif);
+  font-style: italic; font-size: 30px; line-height: 1.1; margin: 9px 0;
+}
+.cover-emblem {
+  height: 86px; width: 86px; display: grid; place-items: center;
+  border: 1px solid #937e65; border-radius: 50%;
+  font-family: var(--serif); letter-spacing: -.09em; color: #826951;
+  font-size: 34px; font-weight: 500;
+}
+.cover-emblem i { font-style: italic; font-weight: 400; margin-left: -2px; }
+.cover-details {
+  align-self: end; margin: 36px 0 17px; color: #474239;
+  font-size: 13px; line-height: 1.85;
+}
+.cover-date {
+  font-family: 'DM Sans', 'Pretendard', sans-serif; font-size: 14px;
+  font-weight: 500; letter-spacing: .13em; margin-bottom: 15px;
+  white-space: nowrap;
+}
+.cover-venue { font-family:'MaruBuri',serif; font-size: 15px; }
+.cover-hall { font-size: 12px; margin-top: 4px; color: #625d55; }
+.cover-scroll {
+  margin: 12px 0 0; font-size: 12px; font-weight: 500; letter-spacing:.03em;
+  color: #675c4c; opacity:1; transition: opacity .4s;
+}
+.cover-scroll::after {
+  content:''; display:block; height:17px; width:1px; margin:9px auto 0;
+  background:linear-gradient(#a38a6b,transparent);
+}
+html.envelope-locked .cover-scroll { opacity:0; }
+.vellum-wrap {
+  position:absolute; inset:-1px; z-index:3; border-radius:inherit;
+  perspective:1100px; pointer-events:none;
+}
+.vellum-leaf {
+  position:absolute; top:0; bottom:0; width:50.15%;
+  backface-visibility:hidden; -webkit-backface-visibility:hidden;
+  transition:transform .92s cubic-bezier(.22,.68,.22,1),opacity .72s .12s;
+  background:
+    linear-gradient(90deg,rgba(255,255,255,.66),rgba(255,255,255,.29) 45%,rgba(246,244,238,.53)),
+    var(--paper-grain);
+  box-shadow: inset 0 0 28px #fff8;
+  -webkit-backdrop-filter: blur(.8px); backdrop-filter: blur(.8px);
+}
+.vellum-left {
+  left:0; transform-origin:left center; border-radius:30px 0 0 5px;
+  border-right:1px solid rgba(150,139,122,.26);
+}
+.vellum-right {
+  right:0; transform-origin:right center; border-radius:0 30px 5px 0;
+  border-left:1px solid rgba(255,255,255,.95);
+  background:linear-gradient(90deg,rgba(255,255,255,.76),rgba(255,255,255,.23) 22%,rgba(255,255,255,.48)),var(--paper-grain);
+}
+.envelope-trigger {
+  position:absolute; inset:0; z-index:4; width:100%; height:100%;
+  border:0; background:transparent; padding:0; color:var(--cover-ink);
+  border-radius:inherit; cursor:pointer; touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  display:grid; grid-template-rows: auto 1fr auto 1fr auto auto;
+  align-items:center; justify-items:center;
+  padding:clamp(30px, 6vh, 64px) 25px 26px;
+  transition:opacity .38s, visibility .38s;
+}
+.envelope-trigger:focus-visible { outline: 2px solid #826951; outline-offset:-7px; }
+.seal-position { grid-row:3; display:grid; place-items:center; position:relative; width:94px; height:86px; }
+.vellum-seal {
+  display:grid; place-items:center; position:relative; width:94px; height:91px;
+  border-radius: 47% 53% 50% 47% / 48% 51% 49% 52%;
+  background: radial-gradient(ellipse at 33% 28%,#fffefa 0%,#f6f2e9 31%,#e7e0d3 62%,#d3c9b8 93%);
+  box-shadow: 2px 5px 9px #554b363a, inset 1px 2px 4px #fff, inset -2px -3px 4px #a99a8450;
+  border:1px solid #e4dbce;
+  transform: rotate(-4deg);
+}
+.vellum-seal::before {
+  content:''; position:absolute; inset:8px;
+  border:1px solid #c6bba7; border-radius:50%; box-shadow:inset 0 1px 3px #baa98f44,0 1px 1px #fff;
+}
+.seal-monogram {
+  position:relative; display:block; font-family:var(--serif); font-size:39px;
+  letter-spacing:-.12em; padding-right:.12em; font-weight:500; line-height:1;
+  color:#8b7c65; text-shadow:0 -1px 1px #b4a48e,1px 1px 0 #fffdfa;
+}
+.seal-monogram i { font-weight:400; font-style:italic; margin-left:-2px; }
+.envelope-hint {
+  grid-row:6; align-self:start; margin:0;
+  display:flex; align-items:center; justify-content:center;
+  min-height:46px; padding:9px 22px; border:1px solid #a3937b; border-radius:999px;
+  background:#fffdf8d9; color:#53493c; font-size:14px; font-weight:500;
+  letter-spacing:.04em; box-shadow:0 2px 6px #64583c12;
+}
+.invitation-paper.envelope-opening .vellum-left { transform:rotateY(-106deg); opacity:0; }
+.invitation-paper.envelope-opening .vellum-right { transform:rotateY(106deg); opacity:0; }
+.invitation-paper.envelope-opening .envelope-trigger { opacity:0; visibility:hidden; pointer-events:none; }
+.invitation-paper.envelope-opened .vellum-wrap, .invitation-paper.envelope-opened .envelope-trigger { display:none; }
+@media (min-width:600px) {
+  .invitation-cover { min-height:calc(100svh - 50px); }
+  .invitation-paper { min-height:calc(100svh - 86px); }
+}
+@media (max-height:680px) {
+  .invitation-paper,.envelope-trigger { padding-top:24px; padding-bottom:20px; }
+  .cover-names { margin:15px 0; }
+  .cover-details { margin:24px 0 8px; }
+  .cover-scroll { margin-top:6px; }
+}
+@media (max-width:360px) {
+  .invitation-cover { padding-left:12px; padding-right:12px; }
+  .invitation-paper,.envelope-trigger { padding-left:16px; padding-right:16px; }
+  .cover-date { font-size:12px; letter-spacing:.09em; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .vellum-leaf,.envelope-trigger,.cover-scroll { transition:none !important; }
+}
+
+.invitation-paper > .cover-kicker { grid-row:1; }
+.invitation-paper > .cover-names { grid-row:2; }
+.invitation-paper > .cover-emblem { grid-row:3; }
+.invitation-paper > .cover-details { grid-row:4; }
+.invitation-paper > .cover-scroll { grid-row:6; min-height:46px; }
+
+.envelope-trigger { display:block; }
+.seal-position { position:absolute; left:50%; top:var(--seal-y, 50%); transform:translate(-50%,-50%); }
+.envelope-hint { position:absolute; bottom:26px; left:50%; transform:translateX(-50%); white-space:nowrap; }
+@media (max-height:680px){.envelope-hint{bottom:20px}}
