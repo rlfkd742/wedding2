@@ -65,13 +65,13 @@ href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/
 
 <section class="invitation-cover" id="invitationCover" aria-label="결혼 초대장 표지">
   <div class="invitation-paper" id="invitationPaper">
-    <p class="cover-kicker">WITH LOVE · OUR WEDDING</p>
+    <p class="cover-kicker">THE WEDDING OF</p>
     <div class="cover-names">
-      <span class="cover-person" id="coverGroom">홍기랑</span>
+      <span class="cover-person" id="coverGroom">Hong Kirang</span>
       <span class="cover-amp">&amp;</span>
-      <span class="cover-person" id="coverBride">김진희</span>
+      <span class="cover-person" id="coverBride">Kim Jinhee</span>
     </div>
-    <div class="cover-emblem" aria-hidden="true">K<i>J</i></div>
+    <div class="cover-emblem" aria-hidden="true"><svg class="shell-icon" aria-hidden="true" viewBox="0 0 100 100"><path class="shell-outline" d="M50 12 C44 7 37 9 33 16 C26 12 20 15 18 23 C10 21 5 29 10 38 C3 43 8 54 14 60 C20 68 29 74 39 78 L39 84 Q50 89 61 84 L61 78 C71 74 80 68 86 60 C92 54 97 43 90 38 C95 29 90 21 82 23 C80 15 74 12 67 16 C63 9 56 7 50 12Z"/><path class="shell-rib" d="M18 24 Q27 54 43 78 M33 16 Q36 49 46 78 M50 12 L50 78 M67 16 Q64 49 54 78 M82 24 Q73 54 57 78 M10 39 Q24 63 41 78 M90 39 Q76 63 59 78"/><path class="shell-hinge" d="M39 78 Q50 81 61 78 M44 83 Q50 85 56 83"/></svg></div>
     <div class="cover-details">
       <div class="cover-date" id="coverDate">2027.03.13 · SAT · 17:30</div>
       <div class="cover-venue" id="coverVenue">더 컨벤션 송파문정</div>
@@ -79,7 +79,7 @@ href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/
     </div>
     <div class="cover-scroll">아래로 내려 초대장을 확인하세요</div>
     <div class="vellum-wrap" id="vellumWrap" aria-hidden="true">
-      <div class="vellum-leaf vellum-left"><span class="vellum-seal"><span class="seal-monogram">K<i>J</i></span></span></div>
+      <div class="vellum-leaf vellum-left"><span class="vellum-seal"><svg class="shell-icon" aria-hidden="true" viewBox="0 0 100 100"><path class="shell-outline" d="M50 12 C44 7 37 9 33 16 C26 12 20 15 18 23 C10 21 5 29 10 38 C3 43 8 54 14 60 C20 68 29 74 39 78 L39 84 Q50 89 61 84 L61 78 C71 74 80 68 86 60 C92 54 97 43 90 38 C95 29 90 21 82 23 C80 15 74 12 67 16 C63 9 56 7 50 12Z"/><path class="shell-rib" d="M18 24 Q27 54 43 78 M33 16 Q36 49 46 78 M50 12 L50 78 M67 16 Q64 49 54 78 M82 24 Q73 54 57 78 M10 39 Q24 63 41 78 M90 39 Q76 63 59 78"/><path class="shell-hinge" d="M39 78 Q50 81 61 78 M44 83 Q50 85 56 83"/></svg></span></div>
       <div class="vellum-leaf vellum-right"></div>
     </div>
     <button type="button" class="envelope-trigger" id="envelopeTrigger" aria-label="초대장 열기">
@@ -1127,8 +1127,8 @@ rsvp.addEventListener('submit',async e=>{e.preventDefault();if(!rsvp.reportValid
   if (!cover || !paper || !trigger) { root.classList.remove('envelope-locked'); return; }
   const config = window.WEDDING_CONFIG;
   if (config) {
-    document.getElementById('coverGroom').textContent = config.groomName;
-    document.getElementById('coverBride').textContent = config.brideName;
+    document.getElementById('coverGroom').textContent = config.groomEnglishName || 'Hong Kirang';
+    document.getElementById('coverBride').textContent = config.brideEnglishName || 'Kim Jinhee';
     const [y,m,d] = config.date.split('-').map(Number);
     const day = ['SUN','MON','TUE','WED','THU','FRI','SAT'][new Date(y,m-1,d).getDay()];
     document.getElementById('coverDate').textContent = config.date.replaceAll('-','.') + ' · ' + day + ' · ' + config.time;
@@ -1167,8 +1167,11 @@ rsvp.addEventListener('submit',async e=>{e.preventDefault();if(!rsvp.reportValid
     trigger.disabled = true;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
     else {
-      paper.querySelector('.vellum-left').addEventListener('animationend', finish, {once:true});
-      setTimeout(finish, 1650);
+      const lastLeaf = paper.querySelector('.vellum-right');
+      lastLeaf.addEventListener('animationend', event => {
+        if (event.target === lastLeaf && event.animationName === 'peelRight') finish();
+      });
+      setTimeout(finish, 2630);
     }
   }, {once:true});
 })();

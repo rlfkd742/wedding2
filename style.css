@@ -1051,165 +1051,202 @@ main { background:#fff; }
 }
 .gallery .photo img,.gallery .photo:hover img { transition:none; transform:none; }
 #cinemaEffects { display:none !important; }
+/* Original shell relief and soft sequential vellum peel. */
 .invitation-cover {
-  --cover-ink:#3c3832;
+  --cover-ink:#37352f;
   position:relative; isolation:isolate; min-height:100svh;
-  padding:max(17px,env(safe-area-inset-top)) 19px max(17px,env(safe-area-inset-bottom));
+  padding:0;
   display:flex; align-items:stretch; justify-content:center;
-  background:#eae9e5; color:var(--cover-ink); overflow:hidden;
+  background:#fff; color:var(--cover-ink); overflow:hidden;
 }
 .invitation-paper {
   position:relative; isolation:isolate; display:grid;
   grid-template-rows:auto 1fr auto 1fr auto;
   align-items:center; justify-items:center; text-align:center;
-  width:100%; min-height:calc(100svh - 34px);
-  padding:clamp(30px,6.7vh,68px) 23px 25px;
-  border-radius:24px 24px 4px 4px;
-  background-color:#fefdfb; background-image:var(--cover-grain);
-  border:1px solid #f7f6f3; box-shadow:0 7px 22px #42382b12;
+  width:100%; min-height:100svh;
+  padding:clamp(44px,9vh,88px) 27px max(24px,env(safe-area-inset-bottom));
+  background:#fff; border:0; border-radius:0; box-shadow:none;
+}
+/* Texture is a surface effect on the first cover only, fading to plain white at its lower edge. */
+.invitation-paper::before {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background-image:var(--cover-grain);
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 83%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 83%,transparent 100%);
 }
 .invitation-cover .cover-kicker {
-  grid-row:1; margin:0; color:#6c675e;
-  font-size:10px; font-weight:500; letter-spacing:.24em; line-height:1.8;
+  grid-row:1; margin:0; color:#615a50; font-size:11px;
+  font-weight:500; letter-spacing:.24em; line-height:1.8;
 }
-.cover-names { grid-row:2; align-self:center; margin:24px 0 20px; }
+.cover-names { grid-row:2; align-self:center; margin:30px 0 28px; }
 .cover-person {
-  display:block; font-family:'MaruBuri','Noto Serif KR',serif;
-  font-size:clamp(25px,7.6vw,34px); line-height:1.5;
-  font-weight:400; letter-spacing:.15em; padding-left:.15em;
+  display:block; font-family:'DM Sans','Helvetica Neue',Arial,sans-serif;
+  font-size:clamp(24px,7.4vw,35px); line-height:1.42;
+  font-weight:300; letter-spacing:.10em; padding-left:.10em;
 }
 .cover-amp {
-  display:block; color:#82735e; font-family:var(--serif);
-  font-style:italic; font-size:29px; line-height:1.15; margin:8px 0;
+  display:block; color:#857967; font-family:var(--serif);
+  font-style:italic; font-size:29px; line-height:1.12; margin:11px 0;
 }
 .cover-emblem {
-  grid-row:3; width:72px; height:72px; display:flex; align-items:center; justify-content:center;
-  border:1px solid #ae9d85; border-radius:50%;
-  font-family:var(--serif); letter-spacing:-.085em; color:#826951;
-  font-size:30px; font-weight:500;
+  grid-row:3; width:66px; height:66px; display:grid; place-items:center;
+  border:1px solid #b7ab98; border-radius:50%; color:#746956;
 }
-.cover-emblem i { font-style:italic; font-weight:400; margin-left:-2px; }
-.cover-details { grid-row:4; align-self:end; margin:32px 0 19px; color:#474239; font-size:13px; line-height:1.85; }
-.cover-date { font-family:'DM Sans','Pretendard',sans-serif; font-size:14px; font-weight:500; letter-spacing:.12em; margin-bottom:13px; white-space:nowrap; }
+.cover-emblem .shell-icon { width:37px; height:37px; display:block; }
+.shell-outline,.shell-rib,.shell-hinge { fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; }
+.shell-outline { stroke-width:1.55; }
+.shell-rib { stroke-width:1.1; }
+.shell-hinge { stroke-width:1.5; }
+.cover-details { grid-row:4; align-self:end; margin:30px 0 20px; color:#48443c; font-size:13px; line-height:1.85; }
+.cover-date { font-family:'DM Sans','Pretendard',sans-serif; font-size:14px; font-weight:400; letter-spacing:.125em; margin-bottom:16px; white-space:nowrap; }
 .cover-venue { font-family:'MaruBuri',serif; font-size:15px; }
 .cover-hall { font-size:12px; margin-top:4px; color:#625d55; }
-.cover-scroll {
-  grid-row:5; margin:0; min-height:44px; font-size:12px; font-weight:500;
-  letter-spacing:.02em; color:#675c4c; opacity:1; transition:opacity .45s;
-}
-.cover-scroll::after { content:''; display:block; height:15px; width:1px; margin:8px auto 0; background:linear-gradient(#a38a6b,transparent); }
+.cover-scroll { grid-row:5; margin:0; min-height:42px; font-size:12px; font-weight:400; color:#817566; opacity:1; transition:opacity .55s; }
+.cover-scroll::after { content:''; display:block; height:17px; width:1px; margin:9px auto 0; background:linear-gradient(#a38a6b,transparent); }
 html.envelope-locked .cover-scroll { opacity:0; }
-.vellum-wrap {
-  position:absolute; inset:-1px; z-index:3; border-radius:inherit;
-  perspective:1500px; pointer-events:none; overflow:visible;
-}
+.vellum-wrap { position:absolute; inset:0; z-index:3; pointer-events:none; overflow:visible; }
 .vellum-leaf {
-  position:absolute; top:0; bottom:0; width:50.13%;
-  backface-visibility:hidden; -webkit-backface-visibility:hidden;
-  transform-style:preserve-3d; -webkit-transform-style:preserve-3d;
-  box-shadow:inset 0 0 20px #ffffff32;
-  /* Vellum has a clean, milky translucent surface; the paper beneath supplies the texture. */
-  background:linear-gradient(90deg,rgba(255,255,255,.46),rgba(255,255,255,.25) 63%,rgba(250,249,246,.38));
-  -webkit-backdrop-filter:blur(.55px); backdrop-filter:blur(.55px);
+  position:absolute; top:0; bottom:0; width:50.2%;
+  will-change:transform,opacity; transform:translate3d(0,0,0);
+  transform-origin:center; background:none;
 }
-.vellum-left {
-  left:0; z-index:2; transform-origin:left center;
-  border-radius:24px 0 0 4px; border-right:1px solid #aca3943b;
+.vellum-leaf::before {
+  content:''; position:absolute; inset:0;
+  -webkit-backdrop-filter:blur(.6px); backdrop-filter:blur(.6px);
+  -webkit-backface-visibility:hidden; backface-visibility:hidden;
+  box-shadow:inset 0 0 18px #ffffff38;
 }
-.vellum-right {
-  right:0; z-index:1; transform-origin:right center;
-  border-radius:0 24px 4px 0; border-left:1px solid #fff;
-  background:linear-gradient(90deg,rgba(255,255,255,.59),rgba(255,255,255,.23) 17%,rgba(255,255,255,.41));
+.vellum-left { left:0; z-index:2; }
+.vellum-right { right:0; z-index:1; }
+.vellum-left::before {
+  background:linear-gradient(94deg,#fff9 0%,#ffffff40 63%,#fff8 92%,#ece9e156 100%);
+  border-right:1px solid #b9ad9940;
+  clip-path:polygon(0 0,100% 0,100% 12%,100% 25%,100% 40%,100% 55%,100% 70%,100% 85%,100% 100%,0 100%);
+}
+.vellum-right::before {
+  background:linear-gradient(86deg,#fff9 0%,#ffffff42 25%,#ffffff38 73%,#fff8 100%);
+  border-left:1px solid #ffffffdd;
+  clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 85%,0 70%,0 55%,0 40%,0 25%,0 12%);
 }
 .vellum-seal {
   position:absolute; left:100%; top:var(--seal-y,50%);
-  transform:translate(-50%,-50%) rotate(-3deg);
-  display:grid; place-items:center; width:80px; height:78px;
-  border-radius:48% 52% 50% 47% / 48% 51% 49% 52%;
-  background:radial-gradient(ellipse at 33% 22%,#fffefa 0%,#f7f4ec 48%,#e8e1d5 86%,#ded5c5 100%);
-  border:1px solid #e2dbcf;
-  box-shadow:1px 3px 6px #48402c24,inset 0 1px 2px #fff,inset -1px -1px 3px #aa998630;
+  transform:translate(-50%,-50%) rotate(-1deg);
+  display:grid; place-items:center; width:86px; height:84px;
+  border-radius:48% 52% 50% 49% / 49% 51% 49% 51%;
+  background:radial-gradient(ellipse at 35% 25%,#fffefa 0%,#f5f1e7 52%,#e0d8c8 91%,#d6ccba 100%);
+  border:1px solid #e4ddcf;
+  box-shadow:1px 3px 7px #48402c2f,inset 0 1px 3px #fff,inset -1px -1px 4px #aa998637;
 }
-.vellum-seal::before { content:''; position:absolute; inset:7px; border:1px solid #d1c5b1; border-radius:50%; box-shadow:0 1px 0 #fff8; }
-.seal-monogram {
-  position:relative; font-family:var(--serif); font-size:33px; font-weight:500;
-  line-height:1; letter-spacing:-.11em; padding-right:.11em; color:#8b7d65; text-shadow:0 1px 0 #fff;
-}
-.seal-monogram i { font-weight:400; font-style:italic; margin-left:-2px; }
+.vellum-seal::before { content:''; position:absolute; inset:6px; border:1px solid #d6ccbb; border-radius:50%; box-shadow:0 1px 1px #fff8; }
+.vellum-seal .shell-icon { position:relative; width:59px; height:59px; display:block; color:#b6ac97; filter:drop-shadow(0 1px 0 #fffdf8); }
+.vellum-seal .shell-outline { fill:#ede8dc; stroke-width:1.6; }
+.vellum-seal .shell-rib { stroke-width:1.45; }
+.vellum-seal .shell-hinge { stroke-width:1.6; }
 .envelope-trigger {
   position:absolute; inset:0; z-index:4; width:100%; height:100%; border:0;
-  background:transparent; padding:0; color:var(--cover-ink);
-  border-radius:inherit; cursor:pointer; touch-action:manipulation;
-  -webkit-tap-highlight-color:transparent;
+  background:transparent; padding:0; color:var(--cover-ink); cursor:pointer;
+  touch-action:manipulation; -webkit-tap-highlight-color:transparent;
 }
 .envelope-trigger:focus-visible { outline:2px solid #826951; outline-offset:-6px; }
 .envelope-hint {
-  position:absolute; bottom:25px; left:50%; transform:translateX(-50%);
-  display:flex; justify-content:center; align-items:center;
+  position:absolute; bottom:max(24px,env(safe-area-inset-bottom)); left:50%;
+  transform:translateX(-50%); display:flex; justify-content:center; align-items:center;
   min-height:44px; min-width:130px; padding:6px 16px;
-  color:#544d43; font-size:14px; font-weight:500; letter-spacing:.06em; white-space:nowrap;
-  text-decoration:underline; text-underline-offset:6px; text-decoration-color:#b4a58d;
+  color:#665b4b; font-size:14px; font-weight:400; letter-spacing:.06em; white-space:nowrap;
+  text-decoration:underline; text-underline-offset:6px; text-decoration-color:#c2b8a8;
   transition:opacity .25s;
 }
 .invitation-paper.envelope-opening .envelope-trigger { pointer-events:none; }
 .invitation-paper.envelope-opening .envelope-hint { opacity:0; }
-.invitation-paper.envelope-opening .vellum-left { animation:vellumLeft 1.55s cubic-bezier(.34,.03,.16,1) forwards; }
-.invitation-paper.envelope-opening .vellum-right { animation:vellumRight 1.55s cubic-bezier(.34,.03,.16,1) forwards; }
-@keyframes vellumLeft {
-  0% { transform:rotateY(0deg); opacity:1; }
-  25% { transform:rotateY(-17deg); opacity:1; }
-  73% { transform:rotateY(-74deg); opacity:1; }
-  100% { transform:rotateY(-89deg); opacity:0; }
+.invitation-paper.envelope-opening .vellum-seal { animation:sealNudge .34s ease-in-out both; }
+.invitation-paper.envelope-opening .vellum-left { animation:peelLeft 1.18s .33s cubic-bezier(.42,0,.2,1) both; }
+.invitation-paper.envelope-opening .vellum-left::before { animation:clothEdgeLeft 1.18s .33s ease-in-out both; }
+.invitation-paper.envelope-opening .vellum-right { animation:peelRight 1.18s 1.26s cubic-bezier(.42,0,.2,1) both; }
+.invitation-paper.envelope-opening .vellum-right::before { animation:clothEdgeRight 1.18s 1.26s ease-in-out both; }
+/* A tiny wax movement before either sheet begins to travel. */
+@keyframes sealNudge {
+  0%,100% { transform:translate(-50%,-50%) rotate(-1deg); }
+  38% { transform:translate(calc(-50% - .8px),calc(-50% - 1.5px)) rotate(-3.6deg) scale(.992); }
+  71% { transform:translate(calc(-50% + .5px),-50%) rotate(.5deg); }
 }
-@keyframes vellumRight {
-  0% { transform:rotateY(0deg); opacity:1; }
-  25% { transform:rotateY(17deg); opacity:1; }
-  73% { transform:rotateY(74deg); opacity:1; }
-  100% { transform:rotateY(89deg); opacity:0; }
+/* The fabric slides and gently deforms. There is no 3D hinge or window-opening rotation. */
+@keyframes peelLeft {
+  0% { transform:translate3d(0,0,0); opacity:1; }
+  25% { transform:translate3d(-12%,-.6%,0) skewY(-1deg); opacity:1; }
+  58% { transform:translate3d(-55%,-1.5%,0) skewY(-2deg); opacity:1; }
+  87% { transform:translate3d(-99%,-2.1%,0) skewY(-2.5deg); opacity:1; }
+  100% { transform:translate3d(-116%,-2.4%,0) skewY(-2.6deg); opacity:0; }
+}
+@keyframes peelRight {
+  0% { transform:translate3d(0,0,0); opacity:1; }
+  25% { transform:translate3d(12%,-.6%,0) skewY(1deg); opacity:1; }
+  58% { transform:translate3d(55%,-1.5%,0) skewY(2deg); opacity:1; }
+  87% { transform:translate3d(99%,-2.1%,0) skewY(2.5deg); opacity:1; }
+  100% { transform:translate3d(116%,-2.4%,0) skewY(2.6deg); opacity:0; }
+}
+@keyframes clothEdgeLeft {
+  0%,100% { clip-path:polygon(0 0,100% 0,100% 12%,100% 25%,100% 40%,100% 55%,100% 70%,100% 85%,100% 100%,0 100%); }
+  55% { clip-path:polygon(0 0,96% 0,99% 12%,100% 25%,97% 40%,91% 55%,88% 70%,91% 85%,97% 100%,0 100%); }
+}
+@keyframes clothEdgeRight {
+  0%,100% { clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 85%,0 70%,0 55%,0 40%,0 25%,0 12%); }
+  55% { clip-path:polygon(4% 0,100% 0,100% 100%,3% 100%,9% 85%,12% 70%,9% 55%,3% 40%,0 25%,1% 12%); }
 }
 .invitation-paper.envelope-opened .vellum-wrap,.invitation-paper.envelope-opened .envelope-trigger { display:none; }
-
-/* Contact rows — no fake number, no visible number, only native phone/text links. */
-.contact-block { max-width:328px; margin:43px auto 0; color:#302b27; }
-.contact-heading { margin:0 0 17px; font-size:11px; letter-spacing:.24em; color:#826951; font-weight:500; }
-.contact-row {
-  display:flex; align-items:center; justify-content:space-between;
-  gap:10px; padding:17px 2px; border-top:1px solid #e5dfd5;
-  text-align:left;
+/* Continuous page: no detached cover, separator, or viewport-size blank between cover and portrait. */
+#invitationCover + .hero::before { display:none; }
+#invitationCover + .hero {
+  min-height:auto; margin:0; padding:34px 28px 50px; gap:25px;
 }
-.contact-row:last-of-type { border-bottom:1px solid #e5dfd5; }
-.contact-person { display:grid; gap:4px; min-width:0; }
-.contact-role { font-size:11px; letter-spacing:.10em; color:#826951; }
-.contact-name { font-family:'MaruBuri',serif; font-size:19px; color:#302b27; font-weight:400; white-space:nowrap; }
-.contact-actions { display:flex; align-items:center; gap:10px; }
-.contact-action {
-  display:inline-flex; align-items:center; justify-content:center; gap:5px;
-  min-height:48px; padding:0 10px; border:1px solid #c6baa8; border-radius:25px;
-  text-decoration:none; background:#fff; color:#75624d; font-size:12px;
-  flex-shrink:0; -webkit-tap-highlight-color:transparent;
-}
-.contact-action svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round; }
-.contact-action:focus-visible { outline:2px solid #826951; outline-offset:2px; }
-.contact-action[aria-disabled="true"] { opacity:.62; cursor:default; }
-.contact-action:not([aria-disabled="true"]):active { background:#f6f3ed; }
+#invitationCover + .hero .hero-title { font-size:clamp(48px,12vw,63px); }
+#invitationCover + .hero .hero-top { display:none; }
+#invitationCover + .hero .hero-bottom { margin:0; }
 @media(max-width:360px){
-  .invitation-cover{padding-left:12px;padding-right:12px}
-  .invitation-paper{padding-left:16px;padding-right:16px}
+  .invitation-paper{padding-left:20px;padding-right:20px}
   .cover-date{font-size:12px;letter-spacing:.09em}
-  .contact-actions{gap:6px}
-  .contact-action{padding:0 8px}
+  #invitationCover + .hero{padding-left:20px;padding-right:20px}
 }
 @media(max-height:680px){
-  .invitation-paper{padding-top:24px;padding-bottom:19px}
-  .cover-names{margin:14px 0}
-  .cover-details{margin:21px 0 9px}
-  .envelope-hint{bottom:19px}
+  .invitation-paper{padding-top:27px;padding-bottom:max(20px,env(safe-area-inset-bottom))}
+  .cover-names{margin:18px 0}
+  .cover-details{margin:20px 0 10px}
+  .envelope-hint{bottom:max(20px,env(safe-area-inset-bottom))}
 }
 @media(min-width:600px){
-  .invitation-cover{min-height:calc(100svh - 50px)}
-  .invitation-paper{min-height:calc(100svh - 84px)}
+  .invitation-cover,.invitation-paper{min-height:calc(100svh - 50px)}
 }
 @media(prefers-reduced-motion:reduce){
   .cover-scroll,.envelope-hint{transition:none!important}
-  .vellum-leaf{animation:none!important}
+  .vellum-leaf,.vellum-leaf::before,.vellum-seal{animation:none!important}
 }
+
+
+/* Contact — equal left/right panels, using the existing real-number links. */
+.contact-block {
+  max-width:328px; margin:43px auto 0; color:#302b27;
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px;
+}
+.contact-heading {
+  grid-column:1/-1; margin:0 0 8px; font-size:11px;
+  letter-spacing:.24em; color:#826951; font-weight:500;
+}
+.contact-row {
+  min-width:0; display:flex; flex-direction:column; align-items:center;
+  justify-content:center; gap:13px; padding:20px 8px 12px;
+  border:1px solid #e2dcd2; border-radius:3px; text-align:center;
+}
+.contact-person { display:grid; gap:7px; min-width:0; justify-items:center; }
+.contact-role { font-size:11px; letter-spacing:.10em; color:#826951; }
+.contact-name { font-family:'MaruBuri',serif; font-size:19px; color:#302b27; font-weight:400; white-space:nowrap; }
+.contact-actions { width:100%; display:flex; align-items:center; justify-content:center; gap:9px; }
+.contact-action {
+  display:inline-flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:5px; min-height:48px; min-width:48px; padding:4px 3px;
+  border:0; border-radius:5px; text-decoration:none; background:#fff;
+  color:#75624d; font-size:12px; -webkit-tap-highlight-color:transparent;
+}
+.contact-action svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round; }
+.contact-action:focus-visible { outline:2px solid #826951; outline-offset:2px; }
+.contact-action[aria-disabled="true"] { opacity:.62; cursor:default; }
+.contact-action:not([aria-disabled="true"]):active { background:#f6f3ed; }
+@media(max-width:360px){ .contact-block{gap:8px} .contact-actions{gap:4px} .contact-action{min-width:43px} }
