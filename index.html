@@ -1,0 +1,1174 @@
+<!doctype html>
+<html lang="ko"><head>
+<!-- WEDDING INITIAL LOADING FIX START -->
+
+<script>
+document.documentElement.classList.add('wedding-preload');
+</script>
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  requestAnimationFrame(function () {
+    document.documentElement.classList.remove(
+      'wedding-preload'
+    );
+  });
+});
+</script>
+
+<!-- WEDDING INITIAL LOADING FIX END -->
+
+
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fdfcf9"><title>Our Wedding Invitation</title>
+<!-- WEDDING SHARE PREVIEW START -->
+
+<meta property="og:type" content="website">
+
+<meta property="og:title"
+      content="Our Forever Begins.">
+
+<meta property="og:description"
+      content="우리의 가장 아름다운 시작에 초대합니다. | 2027. 03. 13. SAT PM 5:30">
+
+<meta property="og:image"
+      content="https://rlfkd742.github.io/wedding2/photos/main.jpg">
+
+<meta property="og:url"
+      content="https://rlfkd742.github.io/wedding2/">
+
+<meta name="twitter:card"
+      content="summary_large_image">
+
+<meta name="twitter:title"
+      content="Our Forever Begins.">
+
+<meta name="twitter:description"
+      content="우리의 가장 아름다운 시작에 초대합니다. | 2027. 03. 13. SAT PM 5:30">
+
+<meta name="twitter:image"
+      content="https://rlfkd742.github.io/wedding2/photos/main.jpg">
+
+<!-- WEDDING SHARE PREVIEW END -->
+
+
+<style>html,body{background:#fdfcf9}html.wedding-preload main,html.wedding-preload #weddingMusicButton{visibility:hidden !important}</style>
+<link rel="stylesheet"
+href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/static/woff2/SUIT.css">
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="style.css">
+</head><body><main>
+<section class="hero"><div class="hero-top"><span>THE WEDDING INVITATION</span><span>✦</span></div><div><h1 class="hero-title serif">Our<br><em>Wedding.</em></h1><div class="hero-frame"><div class="photo hero-photo" data-photo="main.jpg"><span class="photo-label">YOUR WEDDING PHOTO<br>photos/main.jpg</span></div></div></div><div class="hero-bottom"><p class="hero-names" id="names"></p><div class="hero-date" id="heroDate"></div><div class="scroll-cue">SCROLL TO EXPLORE</div></div></section>
+<section class="intro"><div class="reveal"><div class="kicker">A LOVE STORY</div><div class="symbol">❦</div><h2 class="serif">Together,<br>always.</h2><div class="hairline"></div><p id="message"></p><div class="hairline"></div><div class="quote serif">With love, we invite you.</div></div></section>
+<section class="date-section"><div class="reveal"><div class="kicker">SAVE THE DATE</div><div class="date-numeral" id="bigDate"></div><div class="date-year" id="year"></div><div class="date-detail" id="dateDetails"></div><div class="calendar-wrap"><div class="calendar-month" id="calendarMonth"></div><div class="calendar" id="calendar"></div></div><div class="countdown" id="countdown"></div></div></section>
+
+  <section class="gallery-section">
+  <div class="reveal">
+    <div class="kicker">OUR MOMENTS</div>
+    <h2 class="serif">The Gallery.</h2>
+    <p class="gallery-note">우리의 소중한 순간들</p>
+  </div>
+
+  <div class="gallery" id="galleryPreview">
+    <div class="photo"><span class="photo-label">PHOTO 01</span></div>
+    <div class="photo"><span class="photo-label">PHOTO 02</span></div>
+    <div class="photo"><span class="photo-label">PHOTO 03</span></div>
+    <div class="photo"><span class="photo-label">PHOTO 04</span></div>
+    <div class="photo"><span class="photo-label">PHOTO 05</span></div>
+  </div>
+
+  <button
+    type="button"
+    class="gallery-more"
+    id="galleryMore"
+    hidden>
+    전체 사진 보기
+    <span id="galleryTotal"></span>
+    <span aria-hidden="true">↗</span>
+  </button>
+</section>
+
+
+<section class="venue-section">
+  <div class="reveal">
+    <div class="kicker">LOCATION</div>
+    <h2 class="serif">The Place.</h2>
+    <div class="hairline"></div>
+
+    <div class="venue-card" style="text-align:center;">
+
+      <!-- 장소명 -->
+      <div class="venue-name" id="venueName"></div>
+      <div class="venue-hall" id="venueHall"></div>
+
+      <!-- 층별 안내 -->
+      <div style="
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:0;
+        max-width:280px;
+        margin:28px auto;
+        text-align:center;
+      ">
+        <div style="border-right:1px solid #e2d9cb;">
+          <div style="font-size:25px;color:#342d27;">12F</div>
+          <div style="font-size:12px;color:#806749;margin-top:7px;">예식장</div>
+        </div>
+        <div>
+          <div style="font-size:25px;color:#342d27;">11F</div>
+          <div style="font-size:12px;color:#806749;margin-top:7px;">연회장</div>
+        </div>
+      </div>
+
+      <!-- 구분선 -->
+      <div style="
+        height:1px;
+        background:#e2d9cb;
+        margin:0 auto 24px;
+        max-width:280px;
+      "></div>
+
+      <!-- 주소 -->
+      <p class="venue-address"
+         id="venueAddress"
+         style="margin:0;text-align:center;">
+      </p>
+
+      <!-- 날짜와 시간 -->
+      <div style="
+        margin:16px auto 0;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        gap:6px;
+        text-align:center;
+      ">
+        <div style="
+          font-size:13px;
+          color:#665a4e;
+          letter-spacing:.04em;
+          white-space:nowrap;
+        ">2027. 03. 13. SAT</div>
+
+        <div style="
+          font-size:13px;
+          color:#665a4e;
+          letter-spacing:.04em;
+        ">PM 5:30</div>
+      </div>
+
+      <!-- 기존 스크립트 호환용 -->
+      <p id="venueTime" hidden></p>
+
+      <!-- 지도 버튼 -->
+     
+<div class="button-row" style="
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  max-width:300px;
+  margin:25px auto 0;
+">
+  <a class="btn" id="naver"
+     target="_blank"
+     rel="noopener noreferrer"
+     style="width:100%;text-align:center;justify-content:center;">
+    네이버 지도
+  </a>
+
+  <a class="btn" id="kakao"
+     target="_blank"
+     rel="noopener noreferrer"
+     style="width:100%;text-align:center;justify-content:center;">
+    카카오맵
+  </a>
+</div>
+
+    </div>
+  </div>
+</section>
+
+<section class="rsvp-section"><div class="reveal"><div class="kicker">R S V P</div><h2 class="serif">참석 여부 알리기</h2><p class="rsvp-description">소중한 발걸음을 미리 알려주시면<br>감사한 마음으로 준비하겠습니다.</p><form class="rsvp-form" id="rsvpForm"><div class="form-field"><span class="form-label">어느 분의 하객이신가요?</span><div class="choice-row"><label><input type="radio" name="side" value="신랑측" required checked><span>신랑측</span></label><label><input type="radio" name="side" value="신부측"><span>신부측</span></label></div></div><div class="form-field"><span class="form-label">참석 여부</span><div class="choice-row"><label><input type="radio" name="attendance" value="참석" checked><span>참석</span></label><label><input type="radio" name="attendance" value="불참"><span>불참</span></label></div></div><div class="form-field"><label class="form-label" for="guestName">성함</label><input class="form-input" id="guestName" name="guestName" type="text" maxlength="30" autocomplete="name" placeholder="성함을 입력해 주세요" required></div><div class="form-field" id="guestCountField"><label class="form-label" for="guestCount">참석 인원 (본인 포함)</label><select class="form-input" id="guestCount" name="guestCount"><option value="1">1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option><option value="5">5명</option><option value="6">6명 이상</option></select></div><button class="form-submit" type="submit" id="rsvpSubmit">참석 여부 전달하기</button><p class="form-status" id="rsvpStatus" role="status" aria-live="polite"></p><p class="form-note">입력하신 성함과 참석 정보는 예식 참석 인원 확인을 위해 사용됩니다. 중복 제출 시 각각 기록될 수 있습니다.</p></form></div></section>
+<section class="account-section"><div class="reveal"><div class="kicker">WITH GRATITUDE</div><h2 class="serif">마음 전하기</h2><p style="font-size:12px;color:#665a4e">멀리서도 축하해 주시는 마음에 감사드립니다.</p>
+<div class="account-tabs" role="tablist" aria-label="계좌 구분">
+  <button
+    type="button"
+    class="account-tab active"
+    id="groomTab"
+    role="tab"
+    aria-selected="true"
+    aria-controls="groomPanel">
+    신랑측
+  </button>
+
+  <button
+    type="button"
+    class="account-tab"
+    id="brideTab"
+    role="tab"
+    aria-selected="false"
+    aria-controls="bridePanel">
+    신부측
+  </button>
+</div>
+
+<div class="account-panel"
+     id="groomPanel"
+     role="tabpanel"
+     aria-labelledby="groomTab">
+
+  <div class="account-panel-title">
+    <small>GROOM'S SIDE</small>
+    <strong>신랑측 계좌 안내</strong>
+  </div>
+
+  <div class="account-group" id="groomAccounts"></div>
+</div>
+
+<div class="account-panel"
+     id="bridePanel"
+     role="tabpanel"
+     aria-labelledby="brideTab"
+     hidden>
+
+  <div class="account-panel-title">
+    <small>BRIDE'S SIDE</small>
+    <strong>신부측 계좌 안내</strong>
+  </div>
+
+  <div class="account-group" id="brideAccounts"></div>
+</div>
+<div class="button-row" style="margin-top:40px"><button class="btn btn-dark" id="share">청첩장 공유하기</button></div></div></section>
+<section class="closing"><div class="kicker">THANK YOU</div><h2 class="serif">With love,<br>always.</h2><p id="closingNames"></p><div class="hairline"></div><p id="closingDate"></p></section>
+</main><div class="toast" id="toast" role="status" aria-live="polite"></div><div class="lightbox" id="lightbox" role="dialog" aria-label="사진 크게 보기"><button id="closeLightbox" aria-label="닫기">×</button><img id="lightboxImage" alt="웨딩 사진 크게 보기"></div>
+<script src="config.js"></script><script>
+(()=>{'use strict';
+// Paste the deployed Google Apps Script /exec URL between these quotes.
+const RSVP_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzPXG9mYee4y8q8av8wzrQUGZfZP1pIYMUwfsIs1O65vG1aRcRPv7JVkVlYpX1vLZ-W/exec';
+const c=window.WEDDING_CONFIG;if(!c){document.body.insertAdjacentHTML('afterbegin','<p>config.js 파일을 확인해주세요.</p>');return}
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');const [y,m,d]=c.date.split('-').map(Number),[hh,mm]=c.time.split(':').map(Number);const wedding=new Date(`${c.date}T${c.time}:00+09:00`),weekday=['일','월','화','수','목','금','토'][new Date(y,m-1,d).getDay()],dateText=`${y}년 ${m}월 ${d}일 (${weekday})`,timeText=`${hh<12?'오전':'오후'} ${hh%12||12}시${mm?' '+pad(mm)+'분':''}`,names=`${c.groomName}  ·  ${c.brideName}`;
+$('names').textContent=names;$('closingNames').textContent=names;$('heroDate').textContent=`${y}.${pad(m)}.${pad(d)}  |  ${pad(hh)}:${pad(mm)}`;$('bigDate').textContent=`${pad(m)}.${pad(d)}`;$('year').textContent=y;$('dateDetails').textContent=`${dateText}  ${timeText}`;$('closingDate').textContent=dateText;$('message').textContent=c.message;$('venueName').textContent=c.venue;$('venueHall').textContent=c.hall;$('venueAddress').textContent=c.address;$('venueTime').textContent=`${dateText} · ${timeText}`;document.title=`${c.groomName} ♥ ${c.brideName} | 모바일 청첩장`;const q=encodeURIComponent(`${c.venue} ${c.address}`);$('naver').href=`https://map.naver.com/p/search/${q}`;$('kakao').href=`https://map.kakao.com/link/search/${q}`;
+$('calendarMonth').textContent=`${y} / ${pad(m)}`;const cal=$('calendar');['일','월','화','수','목','금','토'].forEach(t=>{const el=document.createElement('div');el.className='weekday';el.textContent=t;cal.append(el)});for(let i=0;i<new Date(y,m-1,1).getDay();i++)cal.append(document.createElement('div'));for(let i=1;i<=new Date(y,m,0).getDate();i++){const cell=document.createElement('div');cell.className='day';if(i===d)cell.classList.add('chosen');cell.textContent=i;cal.append(cell)}
+function tick(){const days=Math.ceil((wedding-Date.now())/86400000);$('countdown').textContent=days>0?`D-${days} · 우리의 특별한 날까지`:days===0?'D-DAY · 오늘, 저희 결혼합니다.':'함께해 주셔서 감사합니다.'}tick();setInterval(tick,60000);
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>el.classList.remove('show'),2300)}async function copyText(s){try{await navigator.clipboard.writeText(s);toast('계좌번호가 복사되었습니다.')}catch(e){prompt('아래 계좌번호를 복사하세요',s)}}
+function renderAccounts(target,items){const root=$(target),side=target==='groomAccounts'?'신랑':'신부',data=items||[],groups=[{title:side,accounts:[{...(data[2]||{}),role:''}]},{title:`${side} 혼주`,accounts:[{...(data[0]||{}),role:'부'},{...(data[1]||{}),role:'모'}]}];groups.forEach(group=>{const section=document.createElement('div');section.className='account-subgroup';const heading=document.createElement('div');heading.className='account-head';heading.textContent=group.title;section.append(heading);let count=0;group.accounts.forEach(a=>{if(!a.number)return;count++;const item=document.createElement('div');item.className='account-item';const left=document.createElement('div'),title=document.createElement('strong'),detail=document.createElement('small');
+const name = a.label || a.holder || '';
+title.textContent = a.role ? `${a.role} · ${name}` : name;
+
+const cleanNumber = String(a.number)
+  .replace(/\s*\([^)]*\)\s*$/, '')
+  .trim();
+
+detail.textContent =
+  `${a.bank||''} ${cleanNumber}${a.holder ? ` (${a.holder})` : ''}`.trim();
+left.append(title,detail);const btn=document.createElement('button');btn.type='button';btn.textContent='복사';btn.addEventListener('click',()=>copyText(cleanNumber));item.append(left,btn);section.append(item)});if(!count){const empty=document.createElement('div');empty.className='empty';empty.textContent='계좌정보 입력 예정';section.append(empty)}root.append(section)})}renderAccounts('groomAccounts',c.groomAccounts);renderAccounts('brideAccounts',c.brideAccounts);
+      
+/* 신랑측 / 신부측 탭 전환 */
+const groomTab = document.getElementById('groomTab');
+const brideTab = document.getElementById('brideTab');
+const groomPanel = document.getElementById('groomPanel');
+const bridePanel = document.getElementById('bridePanel');
+
+function switchAccountTab(side) {
+  const isGroom = side === 'groom';
+
+  groomTab.classList.toggle('active', isGroom);
+  brideTab.classList.toggle('active', !isGroom);
+
+  groomTab.setAttribute('aria-selected', String(isGroom));
+  brideTab.setAttribute('aria-selected', String(!isGroom));
+
+  groomPanel.hidden = !isGroom;
+  bridePanel.hidden = isGroom;
+}
+
+groomTab.addEventListener('click', () => {
+  switchAccountTab('groom');
+});
+
+brideTab.addEventListener('click', () => {
+  switchAccountTab('bride');
+});
+
+$('share').addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title:document.title,url:location.href})}catch(e){}return}try{await navigator.clipboard.writeText(location.href);toast('청첩장 링크가 복사되었습니다.')}catch(e){prompt('청첩장 링크를 복사하세요',location.href)}});
+
+/* ===== 웨딩 갤러리 ===== */
+
+// 갤러리 사진은 photo1.jpg ~ photo19.jpg
+const MAX_GALLERY_PHOTOS = 19;
+const PREVIEW_COUNT = 5;
+const galleryPhotos = [];
+
+const preview = document.getElementById('galleryPreview');
+const moreButton = document.getElementById('galleryMore');
+const totalLabel = document.getElementById('galleryTotal');
+
+const lightbox = document.getElementById('lightbox');
+const lightboxImage = document.getElementById('lightboxImage');
+const closeButton = document.getElementById('closeLightbox');
+
+let currentPhoto = 0;
+
+// 확대 화면에 버튼과 사진 번호 추가
+const prevButton = document.createElement('button');
+prevButton.type = 'button';
+prevButton.className = 'lightbox-nav prev';
+prevButton.textContent = '‹';
+prevButton.setAttribute('aria-label', '이전 사진');
+
+const nextButton = document.createElement('button');
+nextButton.type = 'button';
+nextButton.className = 'lightbox-nav next';
+nextButton.textContent = '›';
+nextButton.setAttribute('aria-label', '다음 사진');
+
+const counter = document.createElement('div');
+counter.className = 'lightbox-counter';
+counter.setAttribute('aria-live', 'polite');
+
+closeButton.classList.add('lightbox-close');
+lightbox.append(prevButton, nextButton, counter);
+
+// 사진 확대
+function openGallery(index) {
+  if (!galleryPhotos.length) return;
+
+  currentPhoto = index;
+  updateGallery();
+
+  lightbox.classList.add('open');
+  document.body.classList.add('gallery-open');
+  closeButton.focus();
+}
+
+// 현재 사진 표시
+function updateGallery() {
+  lightboxImage.src = galleryPhotos[currentPhoto];
+  lightboxImage.alt =
+    `웨딩 사진 ${currentPhoto + 1}`;
+
+  counter.textContent =
+    `${currentPhoto + 1} / ${galleryPhotos.length}`;
+
+  const multiple = galleryPhotos.length > 1;
+  prevButton.hidden = !multiple;
+  nextButton.hidden = !multiple;
+}
+
+// 이전 / 다음 사진
+function moveGallery(direction) {
+  if (!galleryPhotos.length) return;
+
+  currentPhoto =
+    (currentPhoto + direction + galleryPhotos.length)
+    % galleryPhotos.length;
+
+  updateGallery();
+}
+
+// 닫기
+function closeGallery() {
+  lightbox.classList.remove('open');
+  document.body.classList.remove('gallery-open');
+}
+
+closeButton.addEventListener('click', closeGallery);
+
+prevButton.addEventListener('click', () => {
+  moveGallery(-1);
+});
+
+nextButton.addEventListener('click', () => {
+  moveGallery(1);
+});
+
+lightbox.addEventListener('click', e => {
+  if (e.target === lightbox) closeGallery();
+});
+
+document.addEventListener('keydown', e => {
+  if (!lightbox.classList.contains('open')) return;
+
+  if (e.key === 'Escape') closeGallery();
+  if (e.key === 'ArrowLeft') moveGallery(-1);
+  if (e.key === 'ArrowRight') moveGallery(1);
+});
+
+// 모바일 좌우 스와이프
+let touchStartX = 0;
+let touchStartY = 0;
+
+lightbox.addEventListener('touchstart', e => {
+  touchStartX = e.changedTouches[0].screenX;
+  touchStartY = e.changedTouches[0].screenY;
+}, { passive: true });
+
+lightbox.addEventListener('touchend', e => {
+  const dx =
+    e.changedTouches[0].screenX - touchStartX;
+  const dy =
+    e.changedTouches[0].screenY - touchStartY;
+
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+    moveGallery(dx < 0 ? 1 : -1);
+  }
+}, { passive: true });
+
+// 사진 존재 여부 확인
+function loadPhoto(src) {
+  return new Promise(resolve => {
+    const img = new Image();
+
+    img.onload = () => resolve(src);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+// 대표 사진 main.jpg는 기존 방식 유지
+const heroPhoto = document.querySelector(
+  '.hero-photo[data-photo]'
+);
+
+if (heroPhoto) {
+  const img = new Image();
+
+  img.onload = () => {
+    img.alt = '메인 웨딩 사진';
+    heroPhoto.append(img);
+    heroPhoto.classList.add('loaded');
+  };
+
+  img.src = 'photos/main.jpg';
+}
+
+// 갤러리 자동 생성
+async function initializeGallery() {
+  const sources = Array.from(
+    { length: MAX_GALLERY_PHOTOS },
+    (_, i) => `photos/photo${i + 1}.jpg`
+  );
+
+  const results = await Promise.all(
+    sources.map(loadPhoto)
+  );
+
+  results.filter(Boolean).forEach(src => {
+    galleryPhotos.push(src);
+  });
+
+  // 업로드된 사진이 없으면 기존 자리 표시 유지
+  if (!galleryPhotos.length) return;
+
+  preview.innerHTML = '';
+
+  galleryPhotos
+    .slice(0, PREVIEW_COUNT)
+    .forEach((src, index) => {
+      const item = document.createElement('div');
+      item.className = 'photo';
+      item.tabIndex = 0;
+      item.setAttribute('role', 'button');
+      item.setAttribute(
+        'aria-label',
+        `웨딩 사진 ${index + 1} 크게 보기`
+      );
+
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = `웨딩 사진 ${index + 1}`;
+      img.loading = 'lazy';
+
+      item.append(img);
+
+      item.addEventListener('click', () => {
+        openGallery(index);
+      });
+
+      item.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openGallery(index);
+        }
+      });
+
+      preview.append(item);
+    });
+
+  totalLabel.textContent =
+    `(${galleryPhotos.length})`;
+
+  moreButton.hidden = false;
+}
+
+moreButton.addEventListener('click', () => {
+  openGallery(0);
+});
+
+initializeGallery();
+if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
+// RSVP form. Cross-origin Apps Script cannot return a readable response from GitHub Pages with no-cors.
+const rsvp=$('rsvpForm'),countField=$('guestCountField'),status=$('rsvpStatus'),submit=$('rsvpSubmit');function syncAttendance(){countField.hidden=rsvp.elements.attendance.value==='불참'}rsvp.querySelectorAll('input[name="attendance"]').forEach(el=>el.addEventListener('change',syncAttendance));syncAttendance();
+rsvp.addEventListener('submit',async e=>{e.preventDefault();if(!rsvp.reportValidity())return;if(!RSVP_SCRIPT_URL.startsWith('https://script.google.com/macros/s/')||!RSVP_SCRIPT_URL.endsWith('/exec')){status.textContent='아직 참석 접수 기능이 연결되지 않았습니다. 관리자에게 알려주세요.';return}const attendance=rsvp.elements.attendance.value,params=new URLSearchParams({side:rsvp.elements.side.value,attendance,name:$('guestName').value.trim(),count:attendance==='참석'?$('guestCount').value:'0'});if(!params.get('name')){status.textContent='성함을 입력해 주세요.';return}submit.disabled=true;status.textContent='참석 정보를 전송하고 있습니다...';try{await fetch(RSVP_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:params.toString()});status.textContent='전송 요청이 완료되었습니다. 최종 저장 여부는 담당자에게 확인해 주세요.';rsvp.reset();syncAttendance()}catch(err){status.textContent='전송하지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.'}finally{submit.disabled=false}});
+})();
+</script>
+<!-- CINEMATIC WEDDING EFFECT START -->
+
+
+
+<div id="cinemaEffects" aria-hidden="true">
+  <div id="goldLayer"></div>
+  <div id="petalLayer"></div>
+</div>
+
+<script>
+(function () {
+
+  const gold = document.getElementById('goldLayer');
+  const petals = document.getElementById('petalLayer');
+
+  /* 골드 파티클 생성 */
+  for (let i = 0; i < 32; i++) {
+    const particle = document.createElement('span');
+    const size = 1 + Math.random() * 2.5;
+
+    particle.className = 'cinema-gold';
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.top = Math.random() * 100 + '%';
+    particle.style.width = size + 'px';
+    particle.style.height = size + 'px';
+    particle.style.animationDuration =
+      (9 + Math.random() * 12) + 's';
+    particle.style.animationDelay =
+      (-Math.random() * 20) + 's';
+
+    gold.appendChild(particle);
+  }
+
+  /* 아이보리 꽃잎 생성 */
+  for (let i = 0; i < 10; i++) {
+    const petal = document.createElement('span');
+    const size = 5 + Math.random() * 7;
+
+    petal.className = 'cinema-petal';
+    petal.style.left = Math.random() * 100 + '%';
+    petal.style.width = size + 'px';
+    petal.style.height = size * 1.5 + 'px';
+    petal.style.animationDuration =
+      (14 + Math.random() * 12) + 's';
+    petal.style.animationDelay =
+      (-Math.random() * 25) + 's';
+
+    petals.appendChild(petal);
+  }
+
+  /* 스크롤에 따른 배경 효과 전환 */
+  function updateCinema() {
+    const scrollMax =
+      document.documentElement.scrollHeight -
+      window.innerHeight;
+
+    const progress =
+      scrollMax > 0 ? window.scrollY / scrollMax : 0;
+
+    const transition = Math.max(
+      0,
+      Math.min(1, (progress - 0.35) / 0.35)
+    );
+
+    gold.style.opacity = 1 - transition;
+    petals.style.opacity = transition;
+  }
+
+  window.addEventListener(
+    'scroll',
+    updateCinema,
+    { passive: true }
+  );
+
+  window.addEventListener('resize', updateCinema);
+
+  updateCinema();
+
+})();
+</script>
+
+<!-- CINEMATIC WEDDING EFFECT END -->
+
+<!-- WEDDING TYPOGRAPHY START -->
+
+
+
+
+
+
+
+
+
+<script>
+(function () {
+
+  const title = document.querySelector('.hero-title');
+
+  if (title && !title.querySelector('.wedding-our')) {
+
+    Array.from(title.childNodes).forEach(function(node) {
+
+      if (
+        node.nodeType === 3 &&
+        node.textContent.trim() === 'Our'
+      ) {
+        const span = document.createElement('span');
+
+        span.className = 'wedding-our';
+        span.textContent = node.textContent.trim();
+
+        node.replaceWith(span);
+      }
+
+    });
+
+  }
+
+})();
+</script>
+
+<!-- WEDDING TYPOGRAPHY END -->
+
+<!-- WEDDING COUPLE NAME DESIGN START -->
+
+
+
+<script>
+(function () {
+
+  const names = document.getElementById('names');
+
+  if (!names) return;
+
+  names.innerHTML = `
+    <span class="couple-person">
+      <span class="couple-label">신랑</span>
+      <span class="couple-name">홍기랑</span>
+    </span>
+
+    <span class="couple-amp">&amp;</span>
+
+    <span class="couple-person">
+      <span class="couple-label">신부</span>
+      <span class="couple-name">김진희</span>
+    </span>
+  `;
+
+})();
+</script>
+
+<!-- WEDDING COUPLE NAME DESIGN END -->
+
+<!-- RSVP SECURITY START -->
+
+<script>
+(function () {
+  'use strict';
+
+  const form = document.getElementById('rsvpForm');
+  const nameInput = document.getElementById('guestName');
+  const status = document.getElementById('rsvpStatus');
+
+  if (!form || !nameInput || !status) return;
+
+  /* 이름 입력 길이 제한 */
+  nameInput.setAttribute('maxlength', '30');
+  nameInput.setAttribute('required', '');
+
+  /* 이름에 허용되는 문자 */
+  const validName = /^[\p{L}\p{M} .·'’-]{1,30}$/u;
+
+  /* 제출 간격 제한 */
+  const cooldown = 10000;
+  let lastSubmit = 0;
+
+  /* 오류 메시지 출력 */
+  function reject(event, message) {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    status.textContent = message;
+    status.style.color = '#a04444';
+  }
+
+  /* 입력값 검사 */
+  nameInput.addEventListener('input', function () {
+
+    const name = nameInput.value.normalize('NFC').trim();
+
+    if (name && !validName.test(name)) {
+      nameInput.setCustomValidity(
+        '성함에 사용할 수 없는 문자가 포함되어 있습니다.'
+      );
+    } else {
+      nameInput.setCustomValidity('');
+    }
+
+  });
+
+  /* 기존 전송 기능보다 먼저 보안 검사 */
+  form.addEventListener('submit', function (event) {
+
+    const name = nameInput.value.normalize('NFC').trim();
+    const side = form.elements.side.value;
+    const attendance = form.elements.attendance.value;
+    const count = form.elements.guestCount.value;
+
+    /* 이름 검증 */
+    if (
+      !validName.test(name) ||
+      !/\p{L}/u.test(name)
+    ) {
+      reject(event, '올바른 성함을 입력해 주세요.');
+      return;
+    }
+
+    /* 하객 구분 검증 */
+    if (!['신랑측', '신부측'].includes(side)) {
+      reject(event, '하객 구분을 다시 선택해 주세요.');
+      return;
+    }
+
+    /* 참석 여부 검증 */
+    if (!['참석', '불참'].includes(attendance)) {
+      reject(event, '참석 여부를 다시 선택해 주세요.');
+      return;
+    }
+
+    /* 참석 인원 검증 */
+    if (
+      attendance === '참석' &&
+      !['1', '2', '3', '4', '5', '6'].includes(count)
+    ) {
+      reject(event, '참석 인원을 다시 선택해 주세요.');
+      return;
+    }
+
+    /* 반복 제출 제한 */
+    const now = Date.now();
+
+    if (now - lastSubmit < cooldown) {
+      reject(event, '잠시 후 다시 시도해 주세요.');
+      return;
+    }
+
+    /* 검증된 이름만 전송 */
+    nameInput.value = name;
+    lastSubmit = now;
+
+    status.style.color = '';
+
+  }, true);
+
+})();
+</script>
+
+<!-- RSVP SECURITY END -->
+
+<!-- WEDDING COUNTDOWN DESIGN START -->
+
+
+
+<script>
+(function () {
+
+  const oldCountdown =
+    document.getElementById('countdown');
+
+  if (!oldCountdown) return;
+
+  if (document.getElementById('weddingCountdown')) {
+    return;
+  }
+
+  /* 결혼식 날짜 및 시간 - 한국 시간 기준 */
+  const weddingDate = new Date(
+    '2027-03-13T17:30:00+09:00'
+  ).getTime();
+
+  /* 새로운 카운트다운 영역 생성 */
+  const countdown = document.createElement('div');
+
+  countdown.id = 'weddingCountdown';
+  countdown.className = 'wedding-countdown';
+
+  countdown.innerHTML = `
+
+    <div class="wc-title">
+      OUR SPECIAL DAY
+    </div>
+
+    <div class="wc-line"></div>
+
+    <div class="wc-grid">
+
+      <div class="wc-unit">
+        <span class="wc-number" id="wcDays">00</span>
+        <span class="wc-label">DAYS</span>
+      </div>
+
+      <span class="wc-colon">:</span>
+
+      <div class="wc-unit">
+        <span class="wc-number" id="wcHours">00</span>
+        <span class="wc-label">HOURS</span>
+      </div>
+
+      <span class="wc-colon">:</span>
+
+      <div class="wc-unit">
+        <span class="wc-number" id="wcMinutes">00</span>
+        <span class="wc-label">MINUTES</span>
+      </div>
+
+    </div>
+
+    <p class="wc-message" id="wcMessage">
+      우리의 결혼식까지 남은 시간
+    </p>
+
+  `;
+
+  oldCountdown.insertAdjacentElement(
+    'afterend',
+    countdown
+  );
+
+  /* 시간 자동 계산 */
+  function updateCountdown() {
+
+    const now = Date.now();
+    const difference = weddingDate - now;
+
+    const remaining = Math.max(0, difference);
+
+    const days = Math.floor(
+      remaining / 86400000
+    );
+
+    const hours = Math.floor(
+      (remaining % 86400000) / 3600000
+    );
+
+    const minutes = Math.floor(
+      (remaining % 3600000) / 60000
+    );
+
+    document.getElementById('wcDays').textContent =
+      String(days).padStart(2, '0');
+
+    document.getElementById('wcHours').textContent =
+      String(hours).padStart(2, '0');
+
+    document.getElementById('wcMinutes').textContent =
+      String(minutes).padStart(2, '0');
+
+    /* 결혼식 시간이 된 이후 */
+    if (difference <= 0) {
+
+      document.getElementById('wcMessage').textContent =
+        '저희의 새로운 시작을 축복해 주셔서 감사합니다.';
+
+    }
+
+  }
+
+  updateCountdown();
+
+  /* 1초마다 계산하되 화면에는 분까지만 표시 */
+  setInterval(updateCountdown, 1000);
+
+})();
+</script>
+
+<!-- WEDDING COUNTDOWN DESIGN END -->
+
+<!-- WEDDING GALLERY BUTTON FIX START -->
+
+
+
+<!-- WEDDING GALLERY BUTTON FIX END -->
+
+<!-- WEDDING FULL GALLERY START -->
+
+
+
+<script>
+(function () {
+  const more = document.getElementById('galleryMore');
+  const lightbox = document.getElementById('lightbox');
+  const preview = document.getElementById('galleryPreview');
+
+  if (!more || !lightbox || !preview) return;
+  if (document.getElementById('weddingFullGallery')) return;
+
+  const panel = document.createElement('div');
+  panel.id = 'weddingFullGallery';
+  panel.hidden = true;
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-label', '전체 웨딩 사진');
+
+  panel.innerHTML = `
+    <div class="wfg-inner">
+      <div class="wfg-header">
+        <span class="wfg-kicker">OUR MOMENTS</span>
+        <button type="button" class="wfg-close"
+          aria-label="전체 갤러리 닫기">×</button>
+      </div>
+
+      <h2 class="wfg-title">The Gallery.</h2>
+      <p class="wfg-subtitle">우리의 소중한 순간들</p>
+
+      <div class="wfg-grid"></div>
+      <p class="wfg-count"></p>
+    </div>
+  `;
+
+  document.body.appendChild(panel);
+
+  const grid = panel.querySelector('.wfg-grid');
+  const count = panel.querySelector('.wfg-count');
+  const close = panel.querySelector('.wfg-close');
+
+  function closeFullGallery() {
+    panel.hidden = true;
+    document.body.classList.remove('full-gallery-open');
+    more.focus();
+  }
+
+  async function openFullGallery() {
+    grid.replaceChildren();
+    count.textContent = 'LOADING...';
+
+    panel.hidden = false;
+    panel.scrollTop = 0;
+    document.body.classList.add('full-gallery-open');
+    close.focus();
+
+    const photos = await Promise.all(
+      Array.from({ length: 19 }, (_, i) => {
+        return new Promise(resolve => {
+          const src = `photos/photo${i + 1}.jpg`;
+          const img = new Image();
+
+          img.onload = () => resolve(src);
+          img.onerror = () => resolve(null);
+          img.src = src;
+        });
+      })
+    );
+
+    if (panel.hidden) return;
+
+    const available = photos.filter(Boolean);
+
+    available.forEach((src, index) => {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'wfg-item';
+      item.setAttribute('aria-label',
+        `웨딩 사진 ${index + 1} 크게 보기`);
+
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = `웨딩 사진 ${index + 1}`;
+      img.loading = 'lazy';
+
+      item.appendChild(img);
+
+      item.addEventListener('click', () => {
+        const first = preview.querySelector('.photo');
+
+        if (!first) return;
+
+        first.click();
+
+        const next = lightbox.querySelector(
+          '.lightbox-nav.next'
+        );
+
+        for (let i = 0; i < index; i++) {
+          if (next) next.click();
+        }
+      });
+
+      grid.appendChild(item);
+    });
+
+    count.textContent = `${available.length} PHOTOS`;
+  }
+
+  more.addEventListener('click', function (e) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    openFullGallery();
+  }, true);
+
+  close.addEventListener('click', closeFullGallery);
+
+  document.addEventListener('keydown', function (e) {
+    if (
+      e.key === 'Escape' &&
+      !panel.hidden &&
+      !lightbox.classList.contains('open')
+    ) {
+      closeFullGallery();
+    }
+  }, true);
+
+})();
+</script>
+
+<!-- WEDDING FULL GALLERY END -->
+
+<!-- WEDDING BACKGROUND MUSIC START -->
+
+
+
+<audio id="weddingBGM" loop autoplay preload="metadata">
+  <source src="bgm.mp3" type="audio/mpeg">
+</audio>
+
+<button type="button"
+        id="weddingMusicButton"
+        aria-label="배경음악 재생"
+        aria-pressed="false">
+</button>
+
+<script>
+(function () {
+  const music = document.getElementById('weddingBGM');
+  const button = document.getElementById('weddingMusicButton');
+
+  if (!music || !button) return;
+
+  const soundOn = `
+    <svg viewBox="0 0 24 24">
+      <path d="M11 5 6 9H3v6h3l5 4z"/>
+      <path d="M15 9a4 4 0 0 1 0 6"/>
+      <path d="M18 5a9 9 0 0 1 0 14"/>
+    </svg>
+  `;
+
+  const soundOff = `
+    <svg viewBox="0 0 24 24">
+      <path d="M11 5 6 9H3v6h3l5 4z"/>
+      <path d="m16 9 6 6"/>
+      <path d="m22 9-6 6"/>
+    </svg>
+  `;
+
+  music.volume = 0.35;
+
+  function updateMusicButton() {
+    const playing = !music.paused;
+
+    button.innerHTML = playing ? soundOn : soundOff;
+    button.classList.toggle('playing', playing);
+
+    button.setAttribute(
+      'aria-label',
+      playing ? '배경음악 끄기' : '배경음악 재생'
+    );
+
+    button.setAttribute('aria-pressed', String(playing));
+  }
+
+  button.addEventListener('click', async function () {
+    if (music.paused) {
+      try {
+        await music.play();
+      } catch (error) {
+        console.log('음악을 재생할 수 없습니다.');
+      }
+    } else {
+      music.pause();
+    }
+
+    updateMusicButton();
+  });
+
+  music.addEventListener('play', updateMusicButton);
+  music.addEventListener('pause', updateMusicButton);
+
+  updateMusicButton();
+})();
+</script>
+
+<!-- WEDDING BACKGROUND MUSIC END -->
+<!-- WEDDING MUSIC AUTOPLAY START -->
+
+<script>
+(function () {
+  const music = document.getElementById('weddingBGM');
+  const button = document.getElementById('weddingMusicButton');
+
+  if (!music || !button) return;
+
+  let finished = false;
+
+  function stopAutoPlay() {
+    finished = true;
+
+    document.removeEventListener('click', tryPlay);
+    document.removeEventListener('touchend', tryPlay);
+    document.removeEventListener('scroll', tryPlay);
+    document.removeEventListener('keydown', tryPlay);
+  }
+
+  function tryPlay(event) {
+    if (finished) return;
+
+    if (event && button.contains(event.target)) {
+      stopAutoPlay();
+      return;
+    }
+
+    music.play()
+      .then(stopAutoPlay)
+      .catch(function () {
+        // 브라우저가 허용하는 다음 사용자 동작을 기다림
+      });
+  }
+
+  music.addEventListener('play', stopAutoPlay, {
+    once: true
+  });
+
+  button.addEventListener('click', stopAutoPlay, {
+    capture: true,
+    once: true
+  });
+
+  document.addEventListener('click', tryPlay);
+  document.addEventListener('touchend', tryPlay, {
+    passive: true
+  });
+  document.addEventListener('scroll', tryPlay, {
+    passive: true
+  });
+  document.addEventListener('keydown', tryPlay);
+
+  tryPlay();
+
+})();
+</script>
+
+<!-- WEDDING MUSIC AUTOPLAY END -->
+
+
+
+
+
+
+</body></html>

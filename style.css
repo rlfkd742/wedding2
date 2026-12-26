@@ -1,0 +1,1186 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600&display=swap');
+
+html.wedding-preload,
+html.wedding-preload body {
+  background: #fdfcf9 !important;
+}
+
+html.wedding-preload main,
+html.wedding-preload #weddingMusicButton {
+  visibility: hidden !important;
+}
+
+html.wedding-preload .hero-top,
+html.wedding-preload .hero-title,
+html.wedding-preload .hero-title .wedding-our,
+html.wedding-preload .hero-title em,
+html.wedding-preload .hero-frame,
+html.wedding-preload .hero-photo img,
+html.wedding-preload .hero-bottom {
+  animation-play-state: paused !important;
+}
+
+
+
+
+:root{--gold:#b6a082;--ivory:#faf7f2;--dark:#342d27}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#dedbd6;color:var(--dark);font-family:'DM Sans','Apple SD Gothic Neo','Malgun Gothic',sans-serif;-webkit-font-smoothing:antialiased}button,a,input,select{font:inherit}button{cursor:pointer}a{color:inherit}main{max-width:500px;margin:auto;overflow:hidden;background:#fdfcf9;box-shadow:0 18px 75px #0002}section{position:relative;padding:88px 28px;text-align:center}.kicker{font-size:10px;font-weight:600;letter-spacing:.32em;color:var(--gold);text-transform:uppercase}.serif{font-family:'Playfair Display',Georgia,serif;font-weight:400}h1,h2,h3,p{margin-top:0}h2{font-size:clamp(38px,10vw,52px);line-height:1.14;margin:18px 0 26px}p{line-height:2;word-break:keep-all}.hairline{width:40px;height:1px;background:var(--gold);margin:27px auto}
+.hero{min-height:100svh;padding:40px 27px 34px;display:flex;flex-direction:column;justify-content:space-between;color:#fffaf2}.hero-top{display:flex;justify-content:space-between;font-size:9px;letter-spacing:.25em;color:#e1cfb7}.hero-title{
+  position:relative;
+  z-index:2;
+  margin:36px 0 -28px;
+  text-align:left;
+}.hero-frame{position:relative;width:82%;margin:auto;transform:rotate(-3deg);padding:9px;border:1px solid #84735e;background:#292724;box-shadow:22px 28px 32px #0008;transition:transform .6s}.hero-frame:hover{transform:rotate(0)}.photo{position:relative;overflow:hidden;background:linear-gradient(145deg,#ddd6c9,#b8ad9c);color:#82796e;display:grid;place-items:center}.photo:before{content:'';position:absolute;inset:12px;border:1px solid #ffffff55;pointer-events:none;z-index:1}.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.photo-label{position:relative;font-size:10px;letter-spacing:.16em;text-align:center;line-height:2}.hero-photo{aspect-ratio:3/3.7;background:linear-gradient(140deg,#494640,#242321);color:#a79b8b}.hero-bottom{position:relative;z-index:2;margin-top:26px}.hero-names{font-size:18px;letter-spacing:.16em;margin:0 0 12px}.hero-date{font-size:11px;letter-spacing:.24em;color:#e1cfb7}.scroll-cue{margin-top:27px;color:#b7a897;font-size:9px;letter-spacing:.3em}.scroll-cue:after{content:'';display:block;width:1px;height:31px;margin:12px auto 0;background:linear-gradient(var(--gold),transparent)}
+.intro{color:#fffaf2}.intro .symbol{font-family:Georgia,serif;font-size:40px;color:#dec5a0;margin:15px 0}.intro h2,.intro p{color:#fffaf2;text-shadow:0 2px 10px #0005}.intro p{font-size:14px;line-height:2.35;white-space:pre-line}.intro .quote{font-size:13px;letter-spacing:.11em;color:#f0dfc8;text-shadow:0 1px 8px #0005}
+.date-section{padding-bottom:100px;color:#fffaf2}.date-section .kicker{color:#f0dfc8}.date-numeral{font-family:'Playfair Display',Georgia,serif;font-size:76px;line-height:1;margin:32px 0 10px;letter-spacing:-.05em;color:#fffaf2;text-shadow:0 2px 12px #0004}.date-year{letter-spacing:.32em;font-size:12px}.date-year,.date-detail{color:#f5e9da;text-shadow:0 1px 8px #0004}.date-detail{font-size:13px;letter-spacing:.08em;margin:28px 0}.calendar-wrap{max-width:350px;margin:40px auto 0;padding:27px 17px 25px;border:1px solid #d8c8b5;background:#fffaf2;box-shadow:0 20px 36px #30282024;color:#342d27}.calendar-month{font-family:Georgia,serif;font-size:19px;margin-bottom:25px;letter-spacing:.12em}.calendar{display:grid;grid-template-columns:repeat(7,1fr);row-gap:15px;align-items:center;font-size:12px}.calendar .weekday{font-size:10px;color:#746454}.calendar .day{height:30px;display:grid;place-items:center}.calendar .chosen{background:#8e7455;color:#fff;border-radius:50%;width:30px;margin:auto;font-weight:600;box-shadow:0 0 0 5px #b6a08230}.countdown{font-size:12px;color:#fffaf2;margin:31px 0 0;letter-spacing:.1em;text-shadow:0 1px 8px #0004}
+.gallery-section{color:#fffaf2}.gallery-section .kicker{color:#f0dfc8}.gallery-section h2{color:#fffaf2;text-shadow:0 2px 12px #0004}.gallery-note{font-size:12px;color:#f5e9da;margin-bottom:33px;text-shadow:0 1px 8px #0004}.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;align-items:start}.gallery .photo{aspect-ratio:3/4;box-shadow:0 14px 20px #3c33221a;cursor:pointer}.gallery .photo:first-child{grid-column:span 2;aspect-ratio:1.35}.gallery .photo:nth-child(2){transform:translateY(12px) rotate(-2deg)}.gallery .photo:nth-child(3){transform:translateY(-3px) rotate(2deg)}.gallery .photo:nth-child(4){transform:translateY(8px) rotate(1deg)}.gallery .photo:nth-child(5){transform:translateY(16px) rotate(-2deg)}
+.venue-section,.rsvp-section,.account-section,.closing{color:#342d27}.venue-section .kicker,.rsvp-section .kicker,.account-section .kicker,.closing .kicker{color:#806749}.venue-card{padding:42px 18px;background:#faf8f4;border:1px solid #e2d9cb;box-shadow:0 17px 30px #3d32211c;margin-top:32px}.venue-name{font-size:22px;font-weight:500;margin:13px 0 6px}.venue-hall{font-size:13px;letter-spacing:.09em;color:#8b785d}.venue-address{font-size:12px;color:#665a4e;margin:20px 0 0}.button-row{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:25px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 15px;border:1px solid #a8967e;background:transparent;color:#342d27;text-decoration:none;font-size:12px;transition:background .2s,color .2s}.btn:hover{background:#282522;color:#fff}.btn-dark{background:#252321;color:#fff;border-color:#252321}
+.rsvp-section{padding-top:65px;padding-bottom:70px}.rsvp-description{font-size:12px;color:#665a4e}.rsvp-form{margin-top:28px;text-align:left;padding:24px 20px;background:#fffaf2e8;border:1px solid #d8c8b5;box-shadow:0 14px 30px #30282015}.form-field{margin-bottom:22px}.form-label{display:block;font-size:12px;font-weight:600;margin-bottom:10px;color:#594a3c}.choice-row{display:flex;gap:9px}.choice-row label{flex:1;cursor:pointer}.choice-row input{position:absolute;opacity:0;width:1px;height:1px}.choice-row span{display:block;text-align:center;padding:12px 6px;border:1px solid #cfc5b8;background:#fff;color:#594a3c;font-size:12px}.choice-row input:checked+span{border-color:#8e7455;background:#8e7455;color:#fff}.choice-row input:focus-visible+span{outline:2px solid #342d27;outline-offset:2px}.form-input{width:100%;min-height:44px;border:1px solid #cfc5b8;background:#fff;padding:11px 12px;color:#342d27;font-size:13px;border-radius:0}.form-submit{width:100%;border:0;background:#342d27;color:#fff;min-height:48px;font-size:13px}.form-submit:disabled{opacity:.6;cursor:wait}.form-status{font-size:12px;line-height:1.8;min-height:20px;margin:12px 0 0;color:#594a3c}.form-note{font-size:11px;color:#786b5d;line-height:1.8;margin:12px 0 0}
+.account-group{margin-top:30px;text-align:left}.account-subgroup{margin-bottom:32px}.account-head{border-bottom:1px solid #cfc5b8;padding-bottom:13px;font-size:15px;font-weight:600;color:#594a3c}.account-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 0;border-bottom:1px solid #e2dbd2}.account-item strong{display:block;font-size:13px;margin-bottom:7px;color:#342d27}.account-item small{display:block;color:#665a4e;font-size:11px;line-height:1.7;overflow-wrap:anywhere}.account-item button{flex-shrink:0;border:1px solid #b7a893;background:#fffaf2;color:#342d27;padding:9px 11px;font-size:11px}.empty{color:#8b8175;font-size:12px;padding:13px 0}.closing{padding:76px 25px}.closing h2{font-size:48px;margin-bottom:14px}.closing p{font-size:12px;color:#665a4e}
+.toast{position:fixed;z-index:100;bottom:28px;left:50%;transform:translate(-50%,20px);background:#2a2825;color:white;padding:13px 19px;border-radius:4px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}.lightbox{position:fixed;inset:0;z-index:99;background:#101010ed;display:none;align-items:center;justify-content:center;padding:40px 20px}.lightbox.open{display:flex}.lightbox img{max-width:100%;max-height:85vh;object-fit:contain}.lightbox button{position:absolute;right:15px;top:15px;border:0;background:#fff2;color:#fff;font-size:26px;width:42px;height:42px}.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:translateY(0)}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.hero-frame{transition:none}}@media(min-width:600px){main{margin:25px auto}}@media(max-width:360px){section{padding-left:20px;padding-right:20px}.date-numeral{font-size:65px}}
+
+/* 신랑측 / 신부측 계좌 탭 */
+.account-tabs {
+  display: flex;
+  gap: 4px;
+  margin-top: 30px;
+  padding: 4px;
+  background: #e9e0d5;
+  border-radius: 8px;
+}
+
+.account-tab {
+  flex: 1;
+  padding: 15px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #847363;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background .25s, color .25s;
+}
+
+.account-tab.active {
+  background: #fffaf2;
+  color: #342d27;
+  font-weight: 600;
+  box-shadow: 0 2px 8px #342d2710;
+}
+
+.account-panel {
+  margin-top: 18px;
+  padding: 25px 20px;
+  background: #fffcf7;
+  border: 1px solid #e0d4c5;
+  border-radius: 8px;
+  text-align: left;
+}
+
+.account-panel[hidden] {
+  display: none !important;
+}
+
+.account-panel-title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.account-panel-title small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: .2em;
+  color: #a58b68;
+  margin-bottom: 8px;
+}
+
+.account-panel-title strong {
+  font-size: 17px;
+  color: #342d27;
+  font-weight: 500;
+}
+
+.account-panel .account-group {
+  margin-top: 0;
+}
+
+.account-tab:focus-visible {
+  outline: 2px solid #806749;
+  outline-offset: 2px;
+}
+
+/* 갤러리 미리보기 */
+.gallery-more {
+  display: block;
+  width: 100%;
+  margin: 35px auto 0;
+  padding: 15px 20px;
+  background: transparent;
+  border: 1px solid #d5c2a6;
+  color: #fffaf2;
+  font-size: 12px;
+  letter-spacing: .08em;
+}
+
+.gallery-more[hidden] {
+  display: none;
+}
+
+.gallery-more span {
+  margin-left: 5px;
+  opacity: .8;
+}
+
+.gallery .photo img {
+  transition: transform .35s ease;
+}
+
+.gallery .photo:hover img {
+  transform: scale(1.04);
+}
+
+.gallery .photo:focus-visible {
+  outline: 2px solid #e9d5b7;
+  outline-offset: 4px;
+}
+
+/* 전체 화면 사진 감상 */
+.lightbox {
+  padding: 50px 14px 75px;
+  touch-action: pan-y;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 78dvh;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.lightbox-counter {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fffaf2;
+  font-size: 12px;
+  letter-spacing: .2em;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 54px;
+  border: 0;
+  background: #17151280;
+  color: white;
+  font-size: 25px;
+  z-index: 2;
+}
+
+.lightbox-nav.prev {
+  left: 5px;
+}
+
+.lightbox-nav.next {
+  right: 5px;
+}
+
+.lightbox .lightbox-close {
+  top: 15px;
+  right: 15px;
+  transform: none;
+}
+
+body.gallery-open {
+  overflow: hidden;
+}
+
+
+
+
+/* 영화 오프닝 */
+.hero-top {
+  animation: cinemaText 1.5s .2s both;
+}
+
+
+.hero-frame {
+  animation: cinemaPhoto 2.5s 1s both;
+}
+
+.hero-photo img {
+  animation: cinemaZoom 12s 1s both;
+}
+
+.hero-bottom {
+  animation: cinemaText 1.8s 2s both;
+}
+
+/* 텍스트 등장 */
+@keyframes cinemaText {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* 메인 사진 등장 */
+@keyframes cinemaPhoto {
+  from {
+    opacity: 0;
+    transform: translateY(18px) rotate(-3deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(-3deg);
+  }
+}
+
+/* 사진 슬로우 줌 */
+@keyframes cinemaZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+
+/* 배경 효과 레이어 */
+#cinemaEffects {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 500px;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 20;
+}
+
+#goldLayer,
+#petalLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 1.8s ease;
+}
+
+/* 샴페인 골드 입자 */
+.cinema-gold {
+  position: absolute;
+  border-radius: 50%;
+  background: #efd3a0;
+  box-shadow: 0 0 7px #e7bd7c;
+  animation: cinemaFloat linear infinite;
+}
+
+@keyframes cinemaFloat {
+  0% {
+    transform: translate(0, 50px);
+    opacity: 0;
+  }
+  25% {
+    opacity: .55;
+  }
+  65% {
+    opacity: .2;
+  }
+  85% {
+    opacity: .5;
+  }
+  100% {
+    transform: translate(35px, -130px);
+    opacity: 0;
+  }
+}
+
+/* 아이보리 꽃잎 */
+.cinema-petal {
+  position: absolute;
+  top: -30px;
+  border-radius: 80% 15% 70% 30%;
+  background: linear-gradient(
+    135deg,
+    #fffdf8,
+    #e6d4bd
+  );
+  box-shadow: 0 0 5px #ffffff30;
+  animation: cinemaFall linear infinite;
+}
+
+@keyframes cinemaFall {
+  0% {
+    transform: translate(0, -30px) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: .5;
+  }
+  50% {
+    transform: translate(45px, 50vh) rotate(180deg);
+    opacity: .65;
+  }
+  85% {
+    opacity: .4;
+  }
+  100% {
+    transform: translate(-30px, 110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* 움직임 최소화 설정 지원 */
+@media (prefers-reduced-motion: reduce) {
+  #cinemaEffects {
+    display: none;
+  }
+
+  .hero-top,
+  .hero-title,
+  .hero-frame,
+  .hero-photo img,
+  .hero-bottom {
+    animation: none !important;
+  }
+}
+
+
+
+
+/* 한글 명조체 */
+@font-face {
+  font-family: 'MaruBuri';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2102@1.0/MaruBuri-Regular.woff') format('woff');
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* 전체 기본 서체 */
+body {
+  font-family: 'DM Sans', 'Pretendard',
+    'Apple SD Gothic Neo', sans-serif;
+}
+
+/* 영문 기본 제목 */
+.serif {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 400;
+}
+
+/* 첫 화면 Our Wedding */
+.hero-title {
+  font-family: 'Allura', cursive;
+  font-size: clamp(72px, 19vw, 108px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: #fffaf2;
+  margin-bottom: -28px;
+  animation: none !important;
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+/* Our - 아이보리 화이트 */
+.hero-title .wedding-our {
+  display: inline-block;
+  color: #fffaf2;
+  font-family: 'Allura', cursive;
+  white-space: nowrap;
+  animation: weddingWriting
+    1.4s 0.3s both ease-in-out;
+}
+
+/* Wedding - 샴페인 골드 */
+.hero-title em {
+  display: inline-block;
+  font-family: 'Allura', cursive;
+  font-style: normal;
+  font-weight: 400;
+  color: #d4c1a4;
+  white-space: nowrap;
+  animation: weddingWriting
+    2s 1.6s both ease-in-out;
+}
+
+/* 손글씨가 써지는 듯한 효과 */
+@keyframes weddingWriting {
+  from {
+    clip-path: inset(-20% 100% -20% -10%);
+  }
+  to {
+    clip-path: inset(-20% -10% -20% -10%);
+  }
+}
+
+/* 메인 사진 등장 */
+.hero-frame {
+  animation: cinemaPhoto 2s 2.5s both;
+}
+
+/* 신랑 신부 이름 및 날짜 등장 */
+.hero-bottom {
+  animation: cinemaText 1.6s 3.2s both;
+}
+
+/* 신랑 신부 이름 */
+.hero-names {
+  font-family: 'MaruBuri', serif;
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+
+/* 첫 화면 날짜 */
+.hero-date {
+  font-size: 13px;
+  letter-spacing: 0.2em;
+}
+
+/* Together, always. */
+.intro h2 {
+  font-family: 'Cormorant Garamond',
+    Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(46px, 12vw, 62px);
+  line-height: 1.05;
+}
+
+/* 한글 초대 인사말 */
+.intro p {
+  font-family: 'MaruBuri', serif;
+  font-size: 16px;
+  line-height: 2.3;
+  letter-spacing: -0.025em;
+  word-break: keep-all;
+}
+
+/* With love, we invite you. */
+.intro .quote {
+  font-family: 'Allura', cursive;
+  font-size: clamp(29px, 8vw, 38px);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.4;
+  color: #f0dfc8;
+}
+
+/* 결혼식 날짜 안내 */
+.date-detail {
+  font-family: 'MaruBuri', serif;
+  font-size: 15px;
+  letter-spacing: 0;
+}
+
+.calendar {
+  font-size: 14px;
+}
+
+.calendar .weekday {
+  font-size: 11px;
+}
+
+.countdown {
+  font-size: 13px;
+}
+
+/* 갤러리 안내 */
+.gallery-note {
+  font-family: 'MaruBuri', serif;
+  font-size: 15px;
+}
+
+.gallery-more {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 14px;
+}
+
+/* 예식장 이름 */
+.venue-name {
+  font-family: 'MaruBuri', serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+/* 예식장 세부 정보 */
+.venue-hall {
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
+.venue-address {
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* 지도 버튼 */
+.btn {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 14px;
+}
+
+/* 한글 섹션 제목 */
+.rsvp-section h2,
+.account-section h2 {
+  font-family: 'MaruBuri', serif;
+  font-size: clamp(27px, 7.5vw, 34px);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 1.5;
+}
+
+/* 참석 여부 안내 */
+.rsvp-description {
+  font-family: 'MaruBuri', serif;
+  font-size: 14px;
+  line-height: 2;
+}
+
+/* 참석 여부 입력 양식 */
+.form-label,
+.choice-row span,
+.form-submit {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 14px;
+}
+
+.form-input {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 16px;
+}
+
+.form-status,
+.form-note {
+  font-size: 13px;
+}
+
+/* 마음 전하기 */
+.account-section .reveal > p {
+  font-family: 'MaruBuri', serif;
+  font-size: 14px !important;
+  line-height: 2;
+}
+
+.account-tab {
+  font-size: 15px;
+}
+
+.account-head {
+  font-size: 16px;
+}
+
+.account-item strong {
+  font-size: 15px;
+}
+
+.account-item small {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.account-item button {
+  font-size: 12px;
+}
+
+/* 마지막 Thank you. */
+.closing h2 {
+  font-family: 'Allura', cursive;
+  font-size: clamp(65px, 17vw, 85px);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  color: #806749;
+  line-height: 1.2;
+}
+
+/* 마지막 감사 인사 */
+.closing p {
+  font-family: 'MaruBuri', serif;
+  font-size: 15px;
+  line-height: 2.2;
+}
+
+/* 모바일 화면 최적화 */
+@media (max-width: 360px) {
+  .hero-title {
+    font-size: 72px;
+  }
+
+  .intro p {
+    font-size: 15px;
+  }
+
+  .account-item small {
+    font-size: 13px;
+  }
+}
+
+/* 움직임 최소화 설정 */
+@media (prefers-reduced-motion: reduce) {
+  .hero-title .wedding-our,
+  .hero-title em,
+  .hero-frame,
+  .hero-bottom {
+    animation: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+}
+
+
+
+
+
+/* 신랑 신부 이름 전체 배치 */
+.hero-names {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 22px;
+  margin: 0 auto 24px;
+  letter-spacing: 0;
+}
+
+/* 각각의 이름 영역 */
+.couple-person {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 78px;
+  gap: 9px;
+}
+
+/* 상단 신랑 신부 라벨 */
+.couple-label {
+  font-family: 'MaruBuri', serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  color: #c5ae8d;
+  line-height: 1.5;
+}
+
+/* 신랑 신부 이름 */
+.couple-name {
+  font-family: 'MaruBuri', serif;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: #fffaf2;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* 가운데 & 기호 */
+.couple-amp {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 23px;
+  font-style: italic;
+  font-weight: 400;
+  color: #b6a082;
+  line-height: 36px;
+}
+
+/* 결혼 날짜 */
+.hero-date {
+  margin-top: 8px;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+}
+
+/* 작은 모바일 화면 대응 */
+@media (max-width: 360px) {
+  .hero-names {
+    gap: 15px;
+  }
+
+  .couple-name {
+    font-size: 22px;
+  }
+
+  .couple-person {
+    min-width: 70px;
+  }
+}
+
+
+
+
+
+/* 기존 D-Day 숨기기 */
+#countdown {
+  display: none !important;
+}
+
+/* 카운트다운 전체 영역 */
+.wedding-countdown {
+  width: 100%;
+  max-width: 340px;
+  margin: 48px auto 0;
+  text-align: center;
+}
+
+/* 상단 영문 제목 */
+.wc-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.35em;
+  color: #f0dfc8;
+}
+
+/* 골드 구분선 */
+.wc-line {
+  width: 35px;
+  height: 1px;
+  background: #b6a082;
+  margin: 20px auto 25px;
+}
+
+/* 숫자 전체 배치 */
+.wc-grid {
+  display: grid;
+  grid-template-columns: 1fr 12px 1fr 12px 1fr;
+  align-items: start;
+  gap: 5px;
+}
+
+/* 각 시간 영역 */
+.wc-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 카운트다운 숫자 */
+.wc-number {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(34px, 10vw, 48px);
+  font-weight: 400;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  color: #fffaf2;
+}
+
+/* DAYS HOURS MINUTES */
+.wc-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: #f0dfc8;
+  margin-top: 10px;
+}
+
+/* 숫자 사이 콜론 */
+.wc-colon {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 25px;
+  line-height: 1.8;
+  color: #d4c1a4;
+}
+
+/* 하단 한글 문구 */
+.wc-message {
+  font-family: 'MaruBuri', serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: #fffaf2;
+  margin: 30px 0 0;
+  line-height: 1.8;
+}
+
+/* 작은 모바일 화면 대응 */
+@media (max-width: 360px) {
+
+  .wc-grid {
+    gap: 3px;
+  }
+
+  .wc-number {
+    font-size: 34px;
+  }
+
+  .wc-label {
+    font-size: 8px;
+  }
+
+}
+
+
+
+
+/* 이전·다음 사진 버튼 */
+.lightbox button.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 60px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #ffffff;
+  font-size: 36px;
+  font-weight: 300;
+  text-shadow: 0 1px 8px #000;
+  z-index: 102;
+  cursor: pointer;
+}
+
+/* 왼쪽 화살표 */
+.lightbox button.lightbox-nav.prev {
+  left: 4px;
+  right: auto;
+}
+
+/* 오른쪽 화살표 */
+.lightbox button.lightbox-nav.next {
+  right: 4px;
+  left: auto;
+}
+
+/* 닫기 버튼 */
+.lightbox button.lightbox-close {
+  top: max(15px, env(safe-area-inset-top));
+  right: 15px;
+  left: auto;
+  bottom: auto;
+  transform: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  color: #ffffff;
+  font-size: 28px;
+  z-index: 103;
+}
+
+/* 사진 좌우 여백 확보 */
+.lightbox img {
+  max-width: calc(100vw - 96px);
+  max-height: 78dvh;
+  object-fit: contain;
+}
+
+/* 하단 사진 번호 */
+.lightbox .lightbox-counter {
+  bottom: max(32px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: #fffaf2;
+}
+
+
+
+body.full-gallery-open {
+  overflow: hidden;
+}
+
+/* 전체 갤러리 화면 */
+#weddingFullGallery {
+  position: fixed;
+  inset: 0;
+  z-index: 98;
+  background: #181716;
+  color: #fffaf2;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#weddingFullGallery[hidden] {
+  display: none !important;
+}
+
+.wfg-inner {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 24px 14px 40px;
+}
+
+/* 상단 닫기 버튼 */
+.wfg-header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #181716;
+  padding: 14px 0;
+}
+
+.wfg-kicker {
+  font-size: 10px;
+  letter-spacing: .3em;
+  color: #d4c1a4;
+}
+
+.wfg-close {
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  color: #fffaf2;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+/* 갤러리 제목 */
+.wfg-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 38px;
+  font-weight: 400;
+  text-align: center;
+  margin: 20px 0 12px;
+}
+
+.wfg-subtitle {
+  font-family: 'MaruBuri', serif;
+  font-size: 13px;
+  text-align: center;
+  color: #d4c1a4;
+  margin-bottom: 30px;
+}
+
+/* 전체 사진 3열 배치 */
+.wfg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.wfg-item {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: none;
+  padding: 0;
+  background: #302b26;
+  cursor: pointer;
+}
+
+.wfg-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wfg-count {
+  text-align: center;
+  color: #d4c1a4;
+  font-size: 11px;
+  letter-spacing: .25em;
+  margin: 30px 0 10px;
+}
+
+/* 확대 화면을 전체 목록보다 위에 표시 */
+#lightbox {
+  z-index: 110 !important;
+}
+
+
+
+#weddingMusicButton {
+  position: fixed;
+  top: max(18px, env(safe-area-inset-top));
+  right: max(18px, calc((100vw - 500px) / 2 + 18px));
+  z-index: 90;
+
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #b6a082;
+  border-radius: 50%;
+  background: rgba(45, 40, 35, 0.65);
+  color: #f0dfc8;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+
+  cursor: pointer;
+  transition: background .3s, opacity .3s;
+}
+
+#weddingMusicButton svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#weddingMusicButton.playing {
+  background: rgba(128, 103, 73, 0.8);
+}
+
+
+/* WEDDING 2 — white stationery / warm charcoal */
+:root {
+  --paper: #fdfcf9;
+  --paper-white: #fffefa;
+  --ink: #302b27;
+  --muted: #625d55;
+  --accent: #826951;
+  --gold: #957b5b;
+  --ivory: #fdfcf9;
+  --dark: #302b27;
+  --rule: #ded8ce;
+  --serif: 'Cormorant Garamond', 'MaruBuri', Georgia, serif;
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.085'/%3E%3C/svg%3E");
+}
+html, body { background: #efede8; color: var(--ink); }
+html.wedding-preload, html.wedding-preload body {
+  background: var(--paper) var(--paper-grain) !important;
+}
+body { font-family: 'Pretendard', 'DM Sans', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
+main {
+  background: var(--paper) var(--paper-grain);
+  box-shadow: 0 10px 55px #302b2714;
+}
+section { padding: 76px 28px; }
+section + section::before {
+  content: ''; position: absolute; left: 28px; right: 28px; top: 0;
+  border-top: 1px solid var(--rule);
+}
+.kicker, .intro .kicker, .date-section .kicker, .gallery-section .kicker,
+.venue-section .kicker, .rsvp-section .kicker, .account-section .kicker, .closing .kicker {
+  color: var(--accent); font-size: 11px; letter-spacing: .25em; font-weight: 500;
+}
+.serif, h2 { font-family: var(--serif); font-weight: 400; }
+h2 { color: var(--ink); font-size: clamp(43px, 11vw, 57px); }
+.hairline { background: #bca98e; }
+.hero {
+  color: var(--ink); min-height: 100svh;
+  padding: 34px 28px 28px; gap: 22px; justify-content: space-between;
+}
+.hero-top {
+  align-items: center; justify-content: flex-start; gap: 12px;
+  padding-right: 52px; color: var(--accent); font-size: 10px; letter-spacing: .17em;
+}
+.hero-top span:last-child { font-size: 13px; }
+.hero-title {
+  font-family: var(--serif); font-size: clamp(56px, 14vw, 76px);
+  line-height: .88; letter-spacing: -.045em; margin: 0 0 24px;
+  text-align: center; color: var(--ink); font-weight: 400;
+}
+.hero-title .wedding-our, .hero-title em {
+  font-family: var(--serif); color: var(--ink); font-weight: 400;
+}
+.hero-title em { color: var(--accent); font-style: italic; font-weight: 500; }
+.hero-frame {
+  background: var(--paper-white) var(--paper-grain); border: 1px solid #ded6c9;
+  width: min(82%, 320px); padding: 8px; transform: none;
+  box-shadow: 0 11px 28px #31292017;
+}
+.hero-frame:hover { transform: none; }
+@keyframes cinemaPhoto {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-photo { aspect-ratio: 3/3.5; background: #e9e5de; color: #71675a; }
+.photo { background: #e8e4dd; color: #71675a; }
+.photo:before { border-color: #fff8; }
+.hero-bottom { margin-top: 0; }
+.hero-names { margin-bottom: 14px; }
+.couple-name { color: var(--ink); font-size: 24px; }
+.couple-label, .couple-amp { color: var(--accent); }
+.hero-date { color: var(--muted); font-weight: 500; letter-spacing: .13em; }
+.scroll-cue { color: var(--accent); margin-top: 16px; }
+.scroll-cue:after { height: 21px; }
+.intro, .date-section, .gallery-section { color: var(--ink); }
+.intro .symbol { color: #a38a6b; }
+.intro h2, .intro p, .intro .quote, .date-numeral, .date-year, .date-detail,
+.gallery-section h2, .gallery-note, .countdown { text-shadow: none; }
+.intro h2 { color: var(--ink); font-family: var(--serif); }
+.intro p { color: var(--ink); line-height: 2.25; }
+.intro .quote {
+  font-family: var(--serif); font-style: italic; font-size: 29px; color: var(--accent);
+}
+.date-section { padding-bottom: 80px; }
+.date-numeral, .wc-number { font-family: var(--serif); color: var(--ink); font-weight: 500; }
+.date-year, .date-detail, .wc-title, .wc-label, .wc-message, .wc-colon { color: var(--muted); }
+.date-year { color: var(--accent); }
+.calendar-wrap, .venue-card, .rsvp-form, .account-panel {
+  border: 1px solid var(--rule); background: #fffefa;
+  box-shadow: 0 7px 22px #302b2709; border-radius: 2px;
+}
+.calendar-wrap { color: var(--ink); padding: 28px 17px; }
+.calendar .chosen { background: #78654f; box-shadow: 0 0 0 4px #e9e1d5; }
+.calendar .weekday { color: #6c645b; }
+.wc-line { background: #bca98e; }
+.gallery-section h2 { color: var(--ink); }
+.gallery-note { color: var(--muted); }
+.gallery .photo { box-shadow: 0 8px 20px #302b2715; border: 1px solid #e3ded5; }
+.gallery .photo:nth-child(n) { transform: none; }
+.gallery-more { color: var(--ink); border-color: #b8aa98; background: #fffefa; }
+.gallery-more:hover { background: #f2ede4; }
+.gallery .photo:focus-visible { outline-color: var(--accent); }
+.venue-section, .rsvp-section, .account-section, .closing { color: var(--ink); }
+.venue-hall, .venue-address, .rsvp-description, .closing p, .form-note { color: var(--muted); }
+.venue-name { color: var(--ink); }
+.btn { border-color: #b7a793; color: var(--ink); }
+.btn:hover { background: #51483e; color: #fff; }
+.btn-dark, .form-submit { background: #51483e; border-color: #51483e; color: white; }
+.choice-row input:checked + span { background: #78654f; border-color: #78654f; }
+.account-tabs { background: #eee9e1; }
+.account-tab { color: #655b50; }
+.account-tab.active { background: #fffefa; color: var(--ink); }
+.account-panel-title small { color: var(--accent); }
+.account-item button { background: #fffefa; }
+.closing h2 { color: var(--accent); font-family: var(--serif); font-style: italic;
+  font-size: clamp(50px, 13vw, 69px); line-height: 1.03; }
+#weddingFullGallery { background: var(--paper) var(--paper-grain); color: var(--ink); }
+.wfg-header { background: var(--paper); border-bottom: 1px solid var(--rule); }
+.wfg-kicker, .wfg-subtitle, .wfg-count { color: var(--accent); }
+.wfg-close, .wfg-title { color: var(--ink); }
+.wfg-title { font-family: var(--serif); }
+.wfg-item { background: #e8e4dd; }
+.lightbox { background: rgba(28, 25, 23, .94); }
+#weddingMusicButton {
+  background: #fffefaeb; color: var(--accent); border-color: #bba98f;
+  box-shadow: 0 3px 12px #302b2710;
+}
+#weddingMusicButton.playing { color: #fff; background: #78654f; }
+.cinema-gold { background: #ac906c; box-shadow: none; opacity: .15; }
+.cinema-petal { background: linear-gradient(135deg,#e5ddcf,#cabcaa); box-shadow: none; }
+#cinemaEffects { opacity: .26; }
+@media (max-width: 500px) {
+  html, body { background: var(--paper) var(--paper-grain); }
+  main { box-shadow: none; }
+}
+@media (max-width: 360px) {
+  section { padding-left: 20px; padding-right: 20px; }
+  .hero { padding-left: 20px; padding-right: 20px; }
+  .hero-title { font-size: 53px; }
+  .couple-name { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-title .wedding-our, .hero-title em, .hero-frame,
+  .hero-photo img, .hero-bottom, .hero-top { animation: none !important; }
+}
