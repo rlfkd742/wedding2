@@ -1051,13 +1051,13 @@ main { background:#fff; }
 }
 .gallery .photo img,.gallery .photo:hover img { transition:none; transform:none; }
 #cinemaEffects { display:none !important; }
-/* Original shell relief and soft sequential vellum peel. */
+/* Premium matte paper and overlapping vellum, only on the invitation cover. */
 .invitation-cover {
   --cover-ink:#37352f;
   position:relative; isolation:isolate; min-height:100svh;
   padding:0;
   display:flex; align-items:stretch; justify-content:center;
-  background:#fff; color:var(--cover-ink); overflow:hidden;
+  background:#faf9f7; color:var(--cover-ink); overflow:hidden;
 }
 .invitation-paper {
   position:relative; isolation:isolate; display:grid;
@@ -1065,14 +1065,13 @@ main { background:#fff; }
   align-items:center; justify-items:center; text-align:center;
   width:100%; min-height:100svh;
   padding:clamp(44px,9vh,88px) 27px max(24px,env(safe-area-inset-bottom));
-  background:#fff; border:0; border-radius:0; box-shadow:none;
+  background:#faf9f7; border:0; border-radius:0; box-shadow:inset 0 -1px #e2ded7;
 }
-/* Texture is a surface effect on the first cover only, fading to plain white at its lower edge. */
+/* Subtle cotton texture stays on the paper all the way down to its physical edge. */
 .invitation-paper::before {
   content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
   background-image:var(--cover-grain);
-  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 83%,transparent 100%);
-  mask-image:linear-gradient(to bottom,#000 0%,#000 83%,transparent 100%);
+  opacity:.85;
 }
 .invitation-cover .cover-kicker {
   grid-row:1; margin:0; color:#615a50; font-size:11px;
@@ -1090,9 +1089,9 @@ main { background:#fff; }
 }
 .cover-emblem {
   grid-row:3; width:66px; height:66px; display:grid; place-items:center;
-  border:1px solid #b7ab98; border-radius:50%; color:#746956;
+  border:1px solid #a8a399; border-radius:50%; color:#6a665f;
 }
-.cover-emblem .shell-icon { width:37px; height:37px; display:block; }
+.cover-emblem .shell-icon { width:39px; height:39px; display:block; }
 .shell-outline,.shell-rib,.shell-hinge { fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; }
 .shell-outline { stroke-width:1.55; }
 .shell-rib { stroke-width:1.1; }
@@ -1104,44 +1103,39 @@ main { background:#fff; }
 .cover-scroll { grid-row:5; margin:0; min-height:42px; font-size:12px; font-weight:400; color:#817566; opacity:1; transition:opacity .55s; }
 .cover-scroll::after { content:''; display:block; height:17px; width:1px; margin:9px auto 0; background:linear-gradient(#a38a6b,transparent); }
 html.envelope-locked .cover-scroll { opacity:0; }
-.vellum-wrap { position:absolute; inset:0; z-index:3; pointer-events:none; overflow:visible; }
+/* The front flap crosses over the back flap by 9% of the paper width.
+   Tint and prepainted gradients emulate frosted vellum without a live backdrop
+   filter. The same translucent sheets stay composited while moving. */
+.vellum-wrap { position:absolute; inset:0; z-index:3; pointer-events:none; }
 .vellum-leaf {
-  position:absolute; top:0; bottom:0; width:50.2%;
-  will-change:transform,opacity; transform:translate3d(0,0,0);
-  transform-origin:center; background:none;
-}
-.vellum-leaf::before {
-  content:''; position:absolute; inset:0;
-  -webkit-backdrop-filter:blur(.6px); backdrop-filter:blur(.6px);
+  position:absolute; top:0; bottom:0;
+  transform:translate3d(0,0,0); transform-origin:center top;
+  will-change:transform;
   -webkit-backface-visibility:hidden; backface-visibility:hidden;
-  box-shadow:inset 0 0 18px #ffffff38;
 }
-.vellum-left { left:0; z-index:2; }
-.vellum-right { right:0; z-index:1; }
-.vellum-left::before {
-  background:linear-gradient(94deg,#fff9 0%,#ffffff40 63%,#fff8 92%,#ece9e156 100%);
-  border-right:1px solid #b9ad9940;
-  clip-path:polygon(0 0,100% 0,100% 12%,100% 25%,100% 40%,100% 55%,100% 70%,100% 85%,100% 100%,0 100%);
+.vellum-surface { position:absolute; inset:0; transform-origin:center top; will-change:transform; -webkit-backface-visibility:hidden; backface-visibility:hidden; }
+.vellum-left {left:0; width:55%; z-index:2;}
+.vellum-right {right:0; width:54%; z-index:1;}
+.vellum-left .vellum-surface {
+  background:linear-gradient(92deg,rgba(249,249,248,.74) 0%,rgba(255,255,255,.60) 58%,rgba(251,251,250,.69) 90%,rgba(244,243,241,.83) 99%,rgba(254,254,253,.91) 100%);
+  border-right:1px solid rgba(171,169,162,.26);
+  box-shadow:2px 0 5px rgba(97,92,81,.055),inset -1px 0 rgba(255,255,255,.86);
 }
-.vellum-right::before {
-  background:linear-gradient(86deg,#fff9 0%,#ffffff42 25%,#ffffff38 73%,#fff8 100%);
-  border-left:1px solid #ffffffdd;
-  clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 85%,0 70%,0 55%,0 40%,0 25%,0 12%);
+.vellum-right .vellum-surface {
+  background:linear-gradient(88deg,rgba(248,248,247,.87) 0%,rgba(252,252,251,.69) 9%,rgba(255,255,255,.61) 52%,rgba(250,250,249,.72) 100%);
+  border-left:1px solid rgba(177,174,166,.18);
+  box-shadow:-1px 0 4px rgba(110,106,96,.045),inset 1px 0 rgba(255,255,255,.92);
 }
 .vellum-seal {
-  position:absolute; left:100%; top:var(--seal-y,50%);
-  transform:translate(-50%,-50%) rotate(-1deg);
-  display:grid; place-items:center; width:86px; height:84px;
-  border-radius:48% 52% 50% 49% / 49% 51% 49% 51%;
-  background:radial-gradient(ellipse at 35% 25%,#fffefa 0%,#f5f1e7 52%,#e0d8c8 91%,#d6ccba 100%);
-  border:1px solid #e4ddcf;
-  box-shadow:1px 3px 7px #48402c2f,inset 0 1px 3px #fff,inset -1px -1px 4px #aa998637;
+  position:absolute; left:90.9091%; top:var(--seal-y,50%);
+  width:clamp(86px,24vw,112px); height:clamp(86px,24vw,112px); display:block;
+  transform:translate3d(-50%,-50%,0);
+  transform-origin:center; pointer-events:none;
 }
-.vellum-seal::before { content:''; position:absolute; inset:6px; border:1px solid #d6ccbb; border-radius:50%; box-shadow:0 1px 1px #fff8; }
-.vellum-seal .shell-icon { position:relative; width:59px; height:59px; display:block; color:#b6ac97; filter:drop-shadow(0 1px 0 #fffdf8); }
-.vellum-seal .shell-outline { fill:#ede8dc; stroke-width:1.6; }
-.vellum-seal .shell-rib { stroke-width:1.45; }
-.vellum-seal .shell-hinge { stroke-width:1.6; }
+.wax-seal-image {
+  width:100%; height:100%; object-fit:contain; display:block;
+  user-select:none; -webkit-user-drag:none;
+}
 .envelope-trigger {
   position:absolute; inset:0; z-index:4; width:100%; height:100%; border:0;
   background:transparent; padding:0; color:var(--cover-ink); cursor:pointer;
@@ -1158,45 +1152,42 @@ html.envelope-locked .cover-scroll { opacity:0; }
 }
 .invitation-paper.envelope-opening .envelope-trigger { pointer-events:none; }
 .invitation-paper.envelope-opening .envelope-hint { opacity:0; }
-.invitation-paper.envelope-opening .vellum-seal { animation:sealNudge .34s ease-in-out both; }
-.invitation-paper.envelope-opening .vellum-left { animation:peelLeft 1.18s .33s cubic-bezier(.42,0,.2,1) both; }
-.invitation-paper.envelope-opening .vellum-left::before { animation:clothEdgeLeft 1.18s .33s ease-in-out both; }
-.invitation-paper.envelope-opening .vellum-right { animation:peelRight 1.18s 1.26s cubic-bezier(.42,0,.2,1) both; }
-.invitation-paper.envelope-opening .vellum-right::before { animation:clothEdgeRight 1.18s 1.26s ease-in-out both; }
-/* A tiny wax movement before either sheet begins to travel. */
-@keyframes sealNudge {
-  0%,100% { transform:translate(-50%,-50%) rotate(-1deg); }
-  38% { transform:translate(calc(-50% - .8px),calc(-50% - 1.5px)) rotate(-3.6deg) scale(.992); }
-  71% { transform:translate(calc(-50% + .5px),-50%) rotate(.5deg); }
+/* A short initial release then two overlapping, continuous pulls. The top of
+   each sheet initially stays put while its lower edge moves to the side. No
+   animated blur, mask, clip path, layout recalculation or 3-D window hinge. */
+.invitation-paper.envelope-opening .vellum-seal { animation:releaseWax .27s cubic-bezier(.3,.1,.3,1) both; }
+/* Slide on one continuous from/to easing curve. Independently flex each
+   sheet around its top edge: the loose lower edge is drawn sideways first,
+   then the whole sheet follows. */
+.invitation-paper.envelope-opening .vellum-left { animation:drawVellumLeft 1.32s .10s cubic-bezier(.47,0,.20,1) both; }
+.invitation-paper.envelope-opening .vellum-right { animation:drawVellumRight 1.32s .56s cubic-bezier(.47,0,.20,1) both; }
+.invitation-paper.envelope-opening .vellum-left .vellum-surface { animation:flexVellumLeft 1.32s .10s ease-in-out both; }
+.invitation-paper.envelope-opening .vellum-right .vellum-surface { animation:flexVellumRight 1.32s .56s ease-in-out both; }
+@keyframes releaseWax {
+  0%,100% { transform:translate3d(-50%,-50%,0) rotate(0); }
+  42% { transform:translate3d(calc(-50% - .7px),calc(-50% - 1px),0) rotate(-2deg) scale(1.012); }
 }
-/* The fabric slides and gently deforms. There is no 3D hinge or window-opening rotation. */
-@keyframes peelLeft {
-  0% { transform:translate3d(0,0,0); opacity:1; }
-  25% { transform:translate3d(-12%,-.6%,0) skewY(-1deg); opacity:1; }
-  58% { transform:translate3d(-55%,-1.5%,0) skewY(-2deg); opacity:1; }
-  87% { transform:translate3d(-99%,-2.1%,0) skewY(-2.5deg); opacity:1; }
-  100% { transform:translate3d(-116%,-2.4%,0) skewY(-2.6deg); opacity:0; }
+@keyframes drawVellumLeft {
+  from { transform:translate3d(0,0,0); }
+  to { transform:translate3d(-128%,-1.8%,0); }
 }
-@keyframes peelRight {
-  0% { transform:translate3d(0,0,0); opacity:1; }
-  25% { transform:translate3d(12%,-.6%,0) skewY(1deg); opacity:1; }
-  58% { transform:translate3d(55%,-1.5%,0) skewY(2deg); opacity:1; }
-  87% { transform:translate3d(99%,-2.1%,0) skewY(2.5deg); opacity:1; }
-  100% { transform:translate3d(116%,-2.4%,0) skewY(2.6deg); opacity:0; }
+@keyframes drawVellumRight {
+  from { transform:translate3d(0,0,0); }
+  to { transform:translate3d(128%,-1.8%,0); }
 }
-@keyframes clothEdgeLeft {
-  0%,100% { clip-path:polygon(0 0,100% 0,100% 12%,100% 25%,100% 40%,100% 55%,100% 70%,100% 85%,100% 100%,0 100%); }
-  55% { clip-path:polygon(0 0,96% 0,99% 12%,100% 25%,97% 40%,91% 55%,88% 70%,91% 85%,97% 100%,0 100%); }
+@keyframes flexVellumLeft {
+  0%,100% {transform:skewX(0);}
+  28% {transform:skewX(-6deg);}
 }
-@keyframes clothEdgeRight {
-  0%,100% { clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 85%,0 70%,0 55%,0 40%,0 25%,0 12%); }
-  55% { clip-path:polygon(4% 0,100% 0,100% 100%,3% 100%,9% 85%,12% 70%,9% 55%,3% 40%,0 25%,1% 12%); }
+@keyframes flexVellumRight {
+  0%,100% {transform:skewX(0);}
+  28% {transform:skewX(6deg);}
 }
 .invitation-paper.envelope-opened .vellum-wrap,.invitation-paper.envelope-opened .envelope-trigger { display:none; }
-/* Continuous page: no detached cover, separator, or viewport-size blank between cover and portrait. */
+/* One continuous scroll, with a fine physical paper edge separating the white cover and plain-white body. */
 #invitationCover + .hero::before { display:none; }
 #invitationCover + .hero {
-  min-height:auto; margin:0; padding:34px 28px 50px; gap:25px;
+  min-height:auto; margin:0; padding:49px 28px 50px; gap:25px; background:#fff; box-shadow:inset 0 9px 12px -12px #85796b70;
 }
 #invitationCover + .hero .hero-title { font-size:clamp(48px,12vw,63px); }
 #invitationCover + .hero .hero-top { display:none; }
@@ -1217,7 +1208,7 @@ html.envelope-locked .cover-scroll { opacity:0; }
 }
 @media(prefers-reduced-motion:reduce){
   .cover-scroll,.envelope-hint{transition:none!important}
-  .vellum-leaf,.vellum-leaf::before,.vellum-seal{animation:none!important}
+  .vellum-leaf,.vellum-surface,.vellum-seal{animation:none!important}
 }
 
 
