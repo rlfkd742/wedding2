@@ -1132,22 +1132,6 @@ html.envelope-locked .cover-scroll { opacity:0; }
   width:100%; height:100%; object-fit:contain; display:block;
   user-select:none; -webkit-user-drag:none;
 }
-.envelope-trigger {
-  position:absolute; inset:0; z-index:4; width:100%; height:100%; border:0;
-  background:transparent; padding:0; color:var(--cover-ink); cursor:pointer;
-  touch-action:manipulation; -webkit-tap-highlight-color:transparent;
-}
-.envelope-trigger:focus-visible { outline:2px solid #826951; outline-offset:-6px; }
-.envelope-hint {
-  position:absolute; bottom:max(24px,env(safe-area-inset-bottom)); left:50%;
-  transform:translateX(-50%); display:flex; justify-content:center; align-items:center;
-  min-height:44px; min-width:130px; padding:6px 16px;
-  color:#665b4b; font-size:14px; font-weight:400; letter-spacing:.06em; white-space:nowrap;
-  text-decoration:underline; text-underline-offset:6px; text-decoration-color:#c2b8a8;
-  transition:opacity .25s;
-}
-.invitation-paper.envelope-opening .envelope-trigger { pointer-events:none; }
-.invitation-paper.envelope-opening .envelope-hint { opacity:0; }
 /* A short initial release then two overlapping, continuous pulls. The top of
    each sheet initially stays put while its lower edge moves to the side. No
    animated blur, mask, clip path, layout recalculation or 3-D window hinge. */
@@ -1179,7 +1163,7 @@ html.envelope-locked .cover-scroll { opacity:0; }
   0%,100% {transform:skewX(0);}
   28% {transform:skewX(6deg);}
 }
-.invitation-paper.envelope-opened .vellum-wrap,.invitation-paper.envelope-opened .envelope-trigger { display:none; }
+.invitation-paper.envelope-opened .vellum-wrap { display:none; }
 /* One continuous scroll, with a fine physical paper edge separating the white cover and plain-white body. */
 #invitationCover + .hero::before { display:none; }
 #invitationCover + .hero {
@@ -1197,13 +1181,12 @@ html.envelope-locked .cover-scroll { opacity:0; }
   .invitation-paper{padding-top:27px;padding-bottom:max(20px,env(safe-area-inset-bottom))}
   .cover-names{margin:18px 0}
   .cover-details{margin:20px 0 10px}
-  .envelope-hint{bottom:max(20px,env(safe-area-inset-bottom))}
 }
 @media(min-width:600px){
   .invitation-cover,.invitation-paper{min-height:calc(100svh - 50px)}
 }
 @media(prefers-reduced-motion:reduce){
-  .cover-scroll,.envelope-hint{transition:none!important}
+  .cover-scroll{transition:none!important}
   .vellum-leaf,.vellum-surface,.vellum-seal{animation:none!important}
 }
 
