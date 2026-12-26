@@ -230,7 +230,6 @@ body {
   letter-spacing: -0.025em;
   color: #fffaf2;
   margin-bottom: -28px;
-  animation: none !important;
   opacity: 1;
   filter: none;
   transform: none;
@@ -254,16 +253,6 @@ body {
   color: #d4c1a4;
   white-space: nowrap;
   /* Gated by .hero-motion-started below. */
-}
-
-/* 손글씨가 써지는 듯한 효과 */
-@keyframes weddingWriting {
-  from {
-    clip-path: inset(-20% 100% -20% -10%);
-  }
-  to {
-    clip-path: inset(-20% -10% -20% -10%);
-  }
 }
 
 /* 메인 사진 등장 */
@@ -1135,17 +1124,18 @@ html.envelope-locked .cover-scroll { opacity:0; }
 /* A short initial release then two overlapping, continuous pulls. The top of
    each sheet initially stays put while its lower edge moves to the side. No
    animated blur, mask, clip path, layout recalculation or 3-D window hinge. */
-.invitation-paper.envelope-opening .vellum-seal { animation:releaseWax .27s cubic-bezier(.3,.1,.3,1) both; }
+.invitation-paper.envelope-opening .vellum-seal { animation:releaseWax .32s ease-in-out both; }
 /* Slide on one continuous from/to easing curve. Independently flex each
    sheet around its top edge: the loose lower edge is drawn sideways first,
    then the whole sheet follows. */
-.invitation-paper.envelope-opening .vellum-left { animation:drawVellumLeft 1.32s .10s cubic-bezier(.47,0,.20,1) both; }
-.invitation-paper.envelope-opening .vellum-right { animation:drawVellumRight 1.32s .56s cubic-bezier(.47,0,.20,1) both; }
-.invitation-paper.envelope-opening .vellum-left .vellum-surface { animation:flexVellumLeft 1.32s .10s ease-in-out both; }
-.invitation-paper.envelope-opening .vellum-right .vellum-surface { animation:flexVellumRight 1.32s .56s ease-in-out both; }
+.invitation-paper.envelope-opening .vellum-left { animation:drawVellumLeft 1.32s .29s cubic-bezier(.47,0,.20,1) both; }
+.invitation-paper.envelope-opening .vellum-right { animation:drawVellumRight 1.32s .75s cubic-bezier(.47,0,.20,1) both; }
+.invitation-paper.envelope-opening .vellum-left .vellum-surface { animation:flexVellumLeft 1.32s .29s ease-in-out both; }
+.invitation-paper.envelope-opening .vellum-right .vellum-surface { animation:flexVellumRight 1.32s .75s ease-in-out both; }
 @keyframes releaseWax {
   0%,100% { transform:translate3d(-50%,-50%,0) rotate(0); }
-  42% { transform:translate3d(-50%,-50%,0) scale(1.012); }
+  36% { transform:translate3d(calc(-50% - 1px),calc(-50% - 2px),0) rotate(-3.5deg) scale(.99); }
+  72% { transform:translate3d(calc(-50% + 1px),-50%,0) rotate(1.8deg); }
 }
 @keyframes drawVellumLeft {
   from { transform:translate3d(0,0,0); }
@@ -1222,18 +1212,20 @@ html.envelope-locked .cover-scroll { opacity:0; }
 @media(max-width:360px){ .contact-block{gap:8px} .contact-actions{gap:4px} .contact-action{min-width:43px} }
 
 
-/* Classic wedding body motion. Only begins once the cover is open and hero is visible.
+/* Classic wedding body motion with a rising title. Only begins once the cover is open and hero is visible.
    No transform is applied to the document, the cover, or the hero section itself. */
 @media (prefers-reduced-motion:no-preference) {
-  .hero.hero-motion-pending .wedding-our,
-  .hero.hero-motion-pending .hero-title em { clip-path:inset(-20% 100% -20% -10%); }
+  .hero.hero-motion-pending .hero-title,
   .hero.hero-motion-pending .hero-frame,
   .hero.hero-motion-pending .hero-bottom { opacity:0; }
-  .hero.hero-motion-started .wedding-our { animation:weddingWriting 1.4s .3s both ease-in-out; }
-  .hero.hero-motion-started .hero-title em { animation:weddingWriting 2s 1.6s both ease-in-out; }
-  .hero.hero-motion-started .hero-frame { animation:classicPhoto 2s 2.5s both; }
-  .hero.hero-motion-started .hero-photo img { animation:classicZoom 12s 1s both; }
-  .hero.hero-motion-started .hero-bottom { animation:classicText 1.6s 3.2s both; }
+  .hero.hero-motion-started .hero-title { animation:heroTitleRise .8s ease both; }
+  .hero.hero-motion-started .hero-frame { animation:classicPhoto 2s .24s both; }
+  .hero.hero-motion-started .hero-photo img { animation:classicZoom 12s .24s both; }
+  .hero.hero-motion-started .hero-bottom { animation:classicText 1.6s .55s both; }
+}
+@keyframes heroTitleRise {
+  from {opacity:0;transform:translateY(26px);}
+  to {opacity:1;transform:translateY(0);}
 }
 @keyframes classicPhoto {
   from {opacity:0;transform:translateY(18px);}
@@ -1245,8 +1237,10 @@ html.envelope-locked .cover-scroll { opacity:0; }
   to {opacity:1;transform:translateY(0);filter:blur(0);}
 }
 @media(prefers-reduced-motion:reduce) {
+  .hero.hero-motion-pending .hero-title,
   .hero.hero-motion-pending .wedding-our,.hero.hero-motion-pending .hero-title em,
   .hero.hero-motion-pending .hero-frame,.hero.hero-motion-pending .hero-bottom,
+  .hero.hero-motion-started .hero-title,
   .hero.hero-motion-started .wedding-our,.hero.hero-motion-started .hero-title em,
   .hero.hero-motion-started .hero-frame,.hero.hero-motion-started .hero-bottom,
   .hero.hero-motion-started .hero-photo img,.reveal {
@@ -1254,3 +1248,29 @@ html.envelope-locked .cover-scroll { opacity:0; }
     transform:none!important;filter:none!important;clip-path:none!important;
   }
 }
+
+
+/* Original wedding falling petals: translucent pastel pink, no gold particles. */
+#weddingPetals {
+  position:fixed; inset:0; width:100%; max-width:500px; margin-inline:auto;
+  overflow:hidden; pointer-events:none; z-index:20;
+  contain:paint; animation:petalLayerIn .7s ease both;
+}
+html.envelope-locked #weddingPetals { display:none; }
+.wedding-petal {
+  position:absolute; top:-30px; border-radius:80% 15% 70% 30%;
+  background:linear-gradient(135deg,#fff0f3,#edbac7);
+  box-shadow:0 0 4px #d99bab14;
+  animation:weddingPetalFall linear infinite;
+  pointer-events:none;
+}
+#weddingPetals.petals-paused .wedding-petal {animation-play-state:paused;}
+@keyframes petalLayerIn {from{opacity:0}to{opacity:1}}
+@keyframes weddingPetalFall {
+  0% {transform:translate(0,-30px) rotate(0);opacity:0;}
+  15% {opacity:.5;}
+  50% {transform:translate(45px,50vh) rotate(180deg);opacity:.65;}
+  85% {opacity:.4;}
+  100% {transform:translate(-30px,110vh) rotate(360deg);opacity:0;}
+}
+@media(prefers-reduced-motion:reduce) {#weddingPetals{display:none!important;}}

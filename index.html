@@ -71,7 +71,7 @@ href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:
 href="https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/static/woff2/SUIT.css">
 <link rel="stylesheet"
 href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="style.css?v=vellum-6-auto">
+<link rel="stylesheet" href="style.css?v=vellum-7-petals">
 </head><body><main>
 
 <section class="invitation-cover" id="invitationCover" aria-label="결혼 초대장 표지">
@@ -1181,6 +1181,31 @@ rsvp.addEventListener('submit',async e=>{e.preventDefault();if(!rsvp.reportValid
     if (hero) io.observe(hero);
     reveals.forEach(el => io.observe(el));
   }
+  // Only the original wedding's falling petal effect, no gold particles.
+  // Create it after the vellum animation so it cannot compete with opening.
+  function startPetals() {
+    if (reducedMotion.matches || document.getElementById('weddingPetals')) return;
+    const layer = document.createElement('div');
+    layer.id = 'weddingPetals';
+    layer.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 10; i++) {
+      const petal = document.createElement('span');
+      const size = 5 + Math.random() * 7;
+      petal.className = 'wedding-petal';
+      petal.style.left = (Math.random() * 100) + '%';
+      petal.style.width = size + 'px';
+      petal.style.height = (size * 1.5) + 'px';
+      petal.style.animationDuration = (14 + Math.random() * 12) + 's';
+      petal.style.animationDelay = (-Math.random() * 25) + 's';
+      layer.appendChild(petal);
+    }
+    document.body.appendChild(layer);
+    function syncVisibility() {
+      layer.classList.toggle('petals-paused', document.hidden);
+    }
+    document.addEventListener('visibilitychange', syncVisibility);
+    syncVisibility();
+  }
   const followingSections = [...document.querySelectorAll('main > section')].filter(el => el !== cover);
   followingSections.forEach(el => { el.inert = true; });
   function finish() {
@@ -1194,6 +1219,7 @@ rsvp.addEventListener('submit',async e=>{e.preventDefault();if(!rsvp.reportValid
     root.classList.remove('envelope-locked');
     followingSections.forEach(el => { el.inert = false; });
     startBodyMotion();
+    startPetals();
     requestAnimationFrame(() => requestAnimationFrame(() => {
       root.classList.remove('envelope-unlocking');
     }));
@@ -1211,7 +1237,7 @@ rsvp.addEventListener('submit',async e=>{e.preventDefault();if(!rsvp.reportValid
         if (event.target === lastLeaf && event.animationName === 'drawVellumRight') finish();
       });
       paper.classList.add('envelope-opening');
-      setTimeout(finish, 2050);
+      setTimeout(finish, 2270);
     }
   }
   // Allow the paper and the embedded seal to paint before the movement begins.
