@@ -242,8 +242,7 @@ body {
   color: #fffaf2;
   font-family: 'Allura', cursive;
   white-space: nowrap;
-  animation: weddingWriting
-    1.4s 0.3s both ease-in-out;
+  /* Gated by .hero-motion-started below. */
 }
 
 /* Wedding - 샴페인 골드 */
@@ -254,8 +253,7 @@ body {
   font-weight: 400;
   color: #d4c1a4;
   white-space: nowrap;
-  animation: weddingWriting
-    2s 1.6s both ease-in-out;
+  /* Gated by .hero-motion-started below. */
 }
 
 /* 손글씨가 써지는 듯한 효과 */
@@ -270,12 +268,12 @@ body {
 
 /* 메인 사진 등장 */
 .hero-frame {
-  animation: cinemaPhoto 2s 2.5s both;
+  /* Gated by .hero-motion-started below. */
 }
 
 /* 신랑 신부 이름 및 날짜 등장 */
 .hero-bottom {
-  animation: cinemaText 1.6s 3.2s both;
+  /* Gated by .hero-motion-started below. */
 }
 
 /* 신랑 신부 이름 */
@@ -900,7 +898,7 @@ html, body { background: #efede8; color: var(--ink); }
 html.wedding-preload, html.wedding-preload body {
   background: var(--paper) !important;
 }
-body { font-family: 'Pretendard', 'DM Sans', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
+body { font-family: 'DM Sans', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
 main {
   background: var(--paper);
   box-shadow: 0 10px 55px #302b2714;
@@ -914,7 +912,7 @@ section + section::before {
 .venue-section .kicker, .rsvp-section .kicker, .account-section .kicker, .closing .kicker {
   color: var(--accent); font-size: 11px; letter-spacing: .25em; font-weight: 500;
 }
-.serif, h2 { font-family: var(--serif); font-weight: 400; }
+.serif, h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; }
 h2 { color: var(--ink); font-size: clamp(43px, 11vw, 57px); }
 .hairline { background: #bca98e; }
 .hero {
@@ -927,14 +925,14 @@ h2 { color: var(--ink); font-size: clamp(43px, 11vw, 57px); }
 }
 .hero-top span:last-child { font-size: 13px; }
 .hero-title {
-  font-family: var(--serif); font-size: clamp(56px, 14vw, 76px);
-  line-height: .88; letter-spacing: -.045em; margin: 0 0 24px;
+  font-family: 'Allura', cursive; font-size: clamp(72px, 19vw, 108px);
+  line-height: 1.02; letter-spacing: -.025em; margin: 0 0 24px;
   text-align: center; color: var(--ink); font-weight: 400;
 }
 .hero-title .wedding-our, .hero-title em {
-  font-family: var(--serif); color: var(--ink); font-weight: 400;
+  font-family: 'Allura', cursive; color: var(--ink); font-weight: 400;
 }
-.hero-title em { color: var(--accent); font-style: italic; font-weight: 500; }
+.hero-title em { color: var(--accent); font-style: normal; font-weight: 400; }
 .hero-frame {
   background: var(--paper-white); border: 1px solid #ded6c9;
   width: min(82%, 320px); padding: 8px; transform: none;
@@ -959,13 +957,13 @@ h2 { color: var(--ink); font-size: clamp(43px, 11vw, 57px); }
 .intro .symbol { color: #a38a6b; }
 .intro h2, .intro p, .intro .quote, .date-numeral, .date-year, .date-detail,
 .gallery-section h2, .gallery-note, .countdown { text-shadow: none; }
-.intro h2 { color: var(--ink); font-family: var(--serif); }
+.intro h2 { color: var(--ink); font-family: 'Cormorant Garamond', Georgia, serif; font-style:italic; font-weight:500; font-size:clamp(46px,12vw,62px); line-height:1.05; }
 .intro p { color: var(--ink); line-height: 2.25; }
 .intro .quote {
-  font-family: var(--serif); font-style: italic; font-size: 29px; color: var(--accent);
+  font-family: 'Allura', cursive; font-style: normal; font-size: clamp(29px,8vw,38px); color: var(--accent);
 }
 .date-section { padding-bottom: 80px; }
-.date-numeral, .wc-number { font-family: var(--serif); color: var(--ink); font-weight: 500; }
+.date-numeral, .wc-number { font-family: 'Playfair Display', Georgia, serif; color: var(--ink); font-weight: 400; }
 .date-year, .date-detail, .wc-title, .wc-label, .wc-message, .wc-colon { color: var(--muted); }
 .date-year { color: var(--accent); }
 .calendar-wrap, .venue-card, .rsvp-form, .account-panel {
@@ -995,13 +993,13 @@ h2 { color: var(--ink); font-size: clamp(43px, 11vw, 57px); }
 .account-tab.active { background: #fffefa; color: var(--ink); }
 .account-panel-title small { color: var(--accent); }
 .account-item button { background: #fffefa; }
-.closing h2 { color: var(--accent); font-family: var(--serif); font-style: italic;
-  font-size: clamp(50px, 13vw, 69px); line-height: 1.03; }
+.closing h2 { color: var(--accent); font-family: 'Allura', cursive; font-style: normal;
+  font-size: clamp(65px,17vw,85px); line-height: 1.2; }
 #weddingFullGallery { background: var(--paper); color: var(--ink); }
 .wfg-header { background: var(--paper); border-bottom: 1px solid var(--rule); }
 .wfg-kicker, .wfg-subtitle, .wfg-count { color: var(--accent); }
 .wfg-close, .wfg-title { color: var(--ink); }
-.wfg-title { font-family: var(--serif); }
+.wfg-title { font-family: 'Playfair Display', Georgia, serif; }
 .wfg-item { background: #e8e4dd; }
 .lightbox { background: rgba(28, 25, 23, .94); }
 #weddingMusicButton {
@@ -1019,7 +1017,7 @@ h2 { color: var(--ink); font-size: clamp(43px, 11vw, 57px); }
 @media (max-width: 360px) {
   section { padding-left: 20px; padding-right: 20px; }
   .hero { padding-left: 20px; padding-right: 20px; }
-  .hero-title { font-size: 53px; }
+  .hero-title { font-size: 72px; }
   .couple-name { font-size: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1037,19 +1035,14 @@ h2 { color: var(--ink); font-size: clamp(43px, 11vw, 57px); }
 }
 html.wedding-preload, html.wedding-preload body { background: #f7f6f3 !important; }
 html.envelope-locked, html.envelope-locked body { overflow:hidden; overscroll-behavior:none; }
+html.envelope-locked, html.envelope-unlocking { scroll-behavior:auto; overflow-anchor:none; }
 html.envelope-locked #weddingMusicButton { visibility:hidden !important; }
 main { background:#fff; }
 .hero-frame { background:#fff; box-shadow:0 7px 20px #302b270b; }
 #weddingFullGallery { background:#fff; }
 .wfg-header { background:#fff; }
 .calendar-wrap,.venue-card,.rsvp-form,.account-panel { background:#fff; }
-/* The invitation itself stays steady; opening the vellum is the only decorative motion. */
-.hero-top,.hero-title,.hero-title .wedding-our,.hero-title em,.hero-frame,.hero-photo img,.hero-bottom,
-.reveal,.reveal.visible {
-  animation:none !important; transition:none !important; opacity:1 !important;
-  filter:none !important; clip-path:none !important; transform:none !important;
-}
-.gallery .photo img,.gallery .photo:hover img { transition:none; transform:none; }
+/* The envelope is independent of the body; no body animations run before it opens. */
 #cinemaEffects { display:none !important; }
 /* Premium matte paper and overlapping vellum, only on the invitation cover. */
 .invitation-cover {
@@ -1058,6 +1051,7 @@ main { background:#fff; }
   padding:0;
   display:flex; align-items:stretch; justify-content:center;
   background:#faf9f7; color:var(--cover-ink); overflow:hidden;
+  contain:paint;
 }
 .invitation-paper {
   position:relative; isolation:isolate; display:grid;
@@ -1074,18 +1068,20 @@ main { background:#fff; }
   opacity:.85;
 }
 .invitation-cover .cover-kicker {
-  grid-row:1; margin:0; color:#615a50; font-size:11px;
-  font-weight:500; letter-spacing:.24em; line-height:1.8;
+  grid-row:1; margin:0; color:#514d46; font-size:10px;
+  font-family:'DM Sans','Pretendard',sans-serif;
+  font-weight:500; letter-spacing:.30em; line-height:1.8;
 }
 .cover-names { grid-row:2; align-self:center; margin:30px 0 28px; }
 .cover-person {
-  display:block; font-family:'DM Sans','Helvetica Neue',Arial,sans-serif;
-  font-size:clamp(24px,7.4vw,35px); line-height:1.42;
-  font-weight:300; letter-spacing:.10em; padding-left:.10em;
+  display:block; font-family:'Cormorant Garamond',Georgia,serif;
+  font-size:clamp(31px,9.3vw,45px); line-height:1.25;
+  font-weight:500; letter-spacing:.045em; padding-left:.045em;
+  color:#38352f; text-wrap:balance;
 }
 .cover-amp {
-  display:block; color:#857967; font-family:var(--serif);
-  font-style:italic; font-size:29px; line-height:1.12; margin:11px 0;
+  display:block; color:#8b7c66; font-family:'Allura',cursive;
+  font-style:normal; font-size:35px; line-height:1.10; margin:9px 0;
 }
 .cover-emblem {
   grid-row:3; width:66px; height:66px; display:grid; place-items:center;
@@ -1097,9 +1093,9 @@ main { background:#fff; }
 .shell-rib { stroke-width:1.1; }
 .shell-hinge { stroke-width:1.5; }
 .cover-details { grid-row:4; align-self:end; margin:30px 0 20px; color:#48443c; font-size:13px; line-height:1.85; }
-.cover-date { font-family:'DM Sans','Pretendard',sans-serif; font-size:14px; font-weight:400; letter-spacing:.125em; margin-bottom:16px; white-space:nowrap; }
-.cover-venue { font-family:'MaruBuri',serif; font-size:15px; }
-.cover-hall { font-size:12px; margin-top:4px; color:#625d55; }
+.cover-date { font-family:'Playfair Display',Georgia,serif; font-size:14px; font-weight:400; font-variant-numeric:lining-nums tabular-nums; letter-spacing:.075em; margin-bottom:16px; white-space:nowrap; }
+.cover-venue { font-family:'MaruBuri',serif; font-size:16px; font-weight:400; letter-spacing:-.025em; }
+.cover-hall { font-family:'MaruBuri',serif; font-size:12px; margin-top:4px; color:#625d55; }
 .cover-scroll { grid-row:5; margin:0; min-height:42px; font-size:12px; font-weight:400; color:#817566; opacity:1; transition:opacity .55s; }
 .cover-scroll::after { content:''; display:block; height:17px; width:1px; margin:9px auto 0; background:linear-gradient(#a38a6b,transparent); }
 html.envelope-locked .cover-scroll { opacity:0; }
@@ -1165,7 +1161,7 @@ html.envelope-locked .cover-scroll { opacity:0; }
 .invitation-paper.envelope-opening .vellum-right .vellum-surface { animation:flexVellumRight 1.32s .56s ease-in-out both; }
 @keyframes releaseWax {
   0%,100% { transform:translate3d(-50%,-50%,0) rotate(0); }
-  42% { transform:translate3d(calc(-50% - .7px),calc(-50% - 1px),0) rotate(-2deg) scale(1.012); }
+  42% { transform:translate3d(-50%,-50%,0) scale(1.012); }
 }
 @keyframes drawVellumLeft {
   from { transform:translate3d(0,0,0); }
@@ -1189,7 +1185,7 @@ html.envelope-locked .cover-scroll { opacity:0; }
 #invitationCover + .hero {
   min-height:auto; margin:0; padding:49px 28px 50px; gap:25px; background:#fff; box-shadow:inset 0 9px 12px -12px #85796b70;
 }
-#invitationCover + .hero .hero-title { font-size:clamp(48px,12vw,63px); }
+#invitationCover + .hero .hero-title { font-size:clamp(72px,19vw,108px); }
 #invitationCover + .hero .hero-top { display:none; }
 #invitationCover + .hero .hero-bottom { margin:0; }
 @media(max-width:360px){
@@ -1241,3 +1237,37 @@ html.envelope-locked .cover-scroll { opacity:0; }
 .contact-action[aria-disabled="true"] { opacity:.62; cursor:default; }
 .contact-action:not([aria-disabled="true"]):active { background:#f6f3ed; }
 @media(max-width:360px){ .contact-block{gap:8px} .contact-actions{gap:4px} .contact-action{min-width:43px} }
+
+
+/* Classic wedding body motion. Only begins once the cover is open and hero is visible.
+   No transform is applied to the document, the cover, or the hero section itself. */
+@media (prefers-reduced-motion:no-preference) {
+  .hero.hero-motion-pending .wedding-our,
+  .hero.hero-motion-pending .hero-title em { clip-path:inset(-20% 100% -20% -10%); }
+  .hero.hero-motion-pending .hero-frame,
+  .hero.hero-motion-pending .hero-bottom { opacity:0; }
+  .hero.hero-motion-started .wedding-our { animation:weddingWriting 1.4s .3s both ease-in-out; }
+  .hero.hero-motion-started .hero-title em { animation:weddingWriting 2s 1.6s both ease-in-out; }
+  .hero.hero-motion-started .hero-frame { animation:classicPhoto 2s 2.5s both; }
+  .hero.hero-motion-started .hero-photo img { animation:classicZoom 12s 1s both; }
+  .hero.hero-motion-started .hero-bottom { animation:classicText 1.6s 3.2s both; }
+}
+@keyframes classicPhoto {
+  from {opacity:0;transform:translateY(18px);}
+  to {opacity:1;transform:translateY(0);}
+}
+@keyframes classicZoom { from {transform:scale(1);} to {transform:scale(1.07);} }
+@keyframes classicText {
+  from {opacity:0;transform:translateY(15px);filter:blur(4px);}
+  to {opacity:1;transform:translateY(0);filter:blur(0);}
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero.hero-motion-pending .wedding-our,.hero.hero-motion-pending .hero-title em,
+  .hero.hero-motion-pending .hero-frame,.hero.hero-motion-pending .hero-bottom,
+  .hero.hero-motion-started .wedding-our,.hero.hero-motion-started .hero-title em,
+  .hero.hero-motion-started .hero-frame,.hero.hero-motion-started .hero-bottom,
+  .hero.hero-motion-started .hero-photo img,.reveal {
+    animation:none!important;transition:none!important;opacity:1!important;
+    transform:none!important;filter:none!important;clip-path:none!important;
+  }
+}

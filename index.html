@@ -53,14 +53,25 @@ document.addEventListener('DOMContentLoaded', function () {
 <!-- WEDDING SHARE PREVIEW END -->
 
 
-<style>html,body{background:#fdfcf9}html.envelope-locked,html.envelope-locked body{overflow:hidden}html.wedding-preload main,html.wedding-preload #weddingMusicButton{visibility:hidden !important}</style>
+<style>
+html,body{background:#fdfcf9}
+html{scrollbar-gutter:stable both-edges;overflow-x:hidden;overscroll-behavior-x:none}
+/* Fallback for older browsers: keep the scrollbar width unchanged before/after unlock. */
+@supports not (scrollbar-gutter:stable) {
+  html{scrollbar-width:none}
+  html::-webkit-scrollbar{width:0;height:0}
+}
+html.envelope-locked,html.envelope-locked body{overflow:hidden}
+html.envelope-locked,html.envelope-unlocking{scroll-behavior:auto;overflow-anchor:none}
+html.wedding-preload main,html.wedding-preload #weddingMusicButton{visibility:hidden !important}
+</style>
 <link rel="stylesheet"
 href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
 <link rel="stylesheet"
 href="https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/static/woff2/SUIT.css">
 <link rel="stylesheet"
 href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="style.css?v=vellum-3">
+<link rel="stylesheet" href="style.css?v=vellum-5-classic">
 </head><body><main>
 
 <section class="invitation-cover" id="invitationCover" aria-label="결혼 초대장 표지">
@@ -536,7 +547,7 @@ moreButton.addEventListener('click', () => {
 });
 
 initializeGallery();
-if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));
+/* Body entrance effects are initialized only after the envelope opens. */
 // RSVP form. Cross-origin Apps Script cannot return a readable response from GitHub Pages with no-cors.
 const rsvp=$('rsvpForm'),countField=$('guestCountField'),status=$('rsvpStatus'),submit=$('rsvpSubmit');function syncAttendance(){countField.hidden=rsvp.elements.attendance.value==='불참'}rsvp.querySelectorAll('input[name="attendance"]').forEach(el=>el.addEventListener('change',syncAttendance));syncAttendance();
 rsvp.addEventListener('submit',async e=>{e.preventDefault();if(!rsvp.reportValidity())return;if(!RSVP_SCRIPT_URL.startsWith('https://script.google.com/macros/s/')||!RSVP_SCRIPT_URL.endsWith('/exec')){status.textContent='아직 참석 접수 기능이 연결되지 않았습니다. 관리자에게 알려주세요.';return}const attendance=rsvp.elements.attendance.value,params=new URLSearchParams({side:rsvp.elements.side.value,attendance,name:$('guestName').value.trim(),count:attendance==='참석'?$('guestCount').value:'0'});if(!params.get('name')){status.textContent='성함을 입력해 주세요.';return}submit.disabled=true;status.textContent='참석 정보를 전송하고 있습니다...';try{await fetch(RSVP_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:params.toString()});status.textContent='전송 요청이 완료되었습니다. 최종 저장 여부는 담당자에게 확인해 주세요.';rsvp.reset();syncAttendance()}catch(err){status.textContent='전송하지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.'}finally{submit.disabled=false}});
@@ -1136,7 +1147,9 @@ rsvp.addEventListener('submit',async e=>{e.preventDefault();if(!rsvp.reportValid
     document.getElementById('coverHall').textContent = config.hall;
   }
   const emblem = paper.querySelector('.cover-emblem');
+  let opening = false, finished = false, keyboardOpening = false;
   function positionSeal() {
+    if (opening || finished) return;
     const a = paper.getBoundingClientRect(), b = emblem.getBoundingClientRect();
     paper.style.setProperty('--seal-y', ((b.top + b.height / 2 - a.top) / Math.max(1,a.height) * 100) + '%');
   }
@@ -1144,28 +1157,65 @@ rsvp.addEventListener('submit',async e=>{e.preventDefault();if(!rsvp.reportValid
   window.addEventListener('resize', positionSeal);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(positionSeal);
   if ('ResizeObserver' in window) new ResizeObserver(positionSeal).observe(paper);
+  const hero = document.querySelector('#invitationCover + .hero');
+  const reveals = [...document.querySelectorAll('main .reveal')];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (hero && !reducedMotion.matches) hero.classList.add('hero-motion-pending');
+
+  // Reuse wedding's writing, photo, name, and scroll entrance effects,
+  // but don't start them behind the envelope.
+  function startBodyMotion() {
+    if (reducedMotion.matches || !('IntersectionObserver' in window)) {
+      if (hero) hero.classList.remove('hero-motion-pending');
+      reveals.forEach(el => el.classList.add('visible'));
+      return;
+    }
+    const io = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        if (entry.target === hero) {
+          hero.classList.remove('hero-motion-pending');
+          hero.classList.add('hero-motion-started');
+        } else {
+          entry.target.classList.add('visible');
+        }
+        io.unobserve(entry.target);
+      }
+    }, {threshold: .12});
+    if (hero) io.observe(hero);
+    reveals.forEach(el => io.observe(el));
+  }
   const followingSections = [...document.querySelectorAll('main > section')].filter(el => el !== cover);
   followingSections.forEach(el => { el.inert = true; });
-  let opening = false, finished = false;
   function finish() {
     if (finished) return;
     finished = true;
+    // Disable scroll anchoring while the veil is removed and scrolling is restored.
+    // Never focus or scroll the page automatically after a touch/click.
+    root.classList.add('envelope-unlocking');
     paper.classList.add('envelope-opened');
     paper.classList.remove('envelope-opening');
     root.classList.remove('envelope-locked');
     followingSections.forEach(el => { el.inert = false; });
-    if (document.activeElement === trigger || document.activeElement === document.body) {
+    startBodyMotion();
+    trigger.disabled = true;
+    if (keyboardOpening) {
       cover.setAttribute('tabindex', '-1');
       cover.focus({preventScroll:true});
     }
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      root.classList.remove('envelope-unlocking');
+    }));
   }
-  trigger.addEventListener('click', () => {
+  trigger.addEventListener('click', (event) => {
     if (opening) return;
+    positionSeal();
     opening = true;
+    // Keyboard activation still receives a useful focus target; touch never does.
+    keyboardOpening = event.detail === 0 && document.activeElement === trigger;
     const music = document.getElementById('weddingBGM');
     if (music && music.paused) music.play().catch(() => {});
-    trigger.disabled = true;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
+    if (reducedMotion.matches) finish();
     else {
       const lastLeaf = paper.querySelector('.vellum-right');
       lastLeaf.addEventListener('animationend', event => {
