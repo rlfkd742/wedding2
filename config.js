@@ -4,6 +4,8 @@ window.WEDDING_CONFIG = {
   time: '17:30',            // 24시간 형식
   groomName: '홍기랑',
   brideName: '김진희',
+  groomPhone: '',  // 신랑 연락처 입력 (예: 010-XXXX-XXXX)
+  bridePhone: '',  // 신부 연락처 입력
   venue: '더 컨벤션 송파문정',
   hall: '그랜드볼룸',
   address: '서울특별시 송파구 송파대로 155',

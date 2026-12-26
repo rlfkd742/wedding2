@@ -201,164 +201,6 @@ body.gallery-open {
 
 
 
-/* 영화 오프닝 */
-.hero-top {
-  animation: cinemaText 1.5s .2s both;
-}
-
-
-.hero-frame {
-  animation: cinemaPhoto 2.5s 1s both;
-}
-
-.hero-photo img {
-  animation: cinemaZoom 12s 1s both;
-}
-
-.hero-bottom {
-  animation: cinemaText 1.8s 2s both;
-}
-
-/* 텍스트 등장 */
-@keyframes cinemaText {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-    filter: blur(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-}
-
-/* 메인 사진 등장 */
-@keyframes cinemaPhoto {
-  from {
-    opacity: 0;
-    transform: translateY(18px) rotate(-3deg);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) rotate(-3deg);
-  }
-}
-
-/* 사진 슬로우 줌 */
-@keyframes cinemaZoom {
-  from {
-    transform: scale(1);
-  }
-  to {
-    transform: scale(1.07);
-  }
-}
-
-/* 배경 효과 레이어 */
-#cinemaEffects {
-  position: fixed;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100%;
-  max-width: 500px;
-  height: 100%;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 20;
-}
-
-#goldLayer,
-#petalLayer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  transition: opacity 1.8s ease;
-}
-
-/* 샴페인 골드 입자 */
-.cinema-gold {
-  position: absolute;
-  border-radius: 50%;
-  background: #efd3a0;
-  box-shadow: 0 0 7px #e7bd7c;
-  animation: cinemaFloat linear infinite;
-}
-
-@keyframes cinemaFloat {
-  0% {
-    transform: translate(0, 50px);
-    opacity: 0;
-  }
-  25% {
-    opacity: .55;
-  }
-  65% {
-    opacity: .2;
-  }
-  85% {
-    opacity: .5;
-  }
-  100% {
-    transform: translate(35px, -130px);
-    opacity: 0;
-  }
-}
-
-/* 아이보리 꽃잎 */
-.cinema-petal {
-  position: absolute;
-  top: -30px;
-  border-radius: 80% 15% 70% 30%;
-  background: linear-gradient(
-    135deg,
-    #fffdf8,
-    #e6d4bd
-  );
-  box-shadow: 0 0 5px #ffffff30;
-  animation: cinemaFall linear infinite;
-}
-
-@keyframes cinemaFall {
-  0% {
-    transform: translate(0, -30px) rotate(0deg);
-    opacity: 0;
-  }
-  15% {
-    opacity: .5;
-  }
-  50% {
-    transform: translate(45px, 50vh) rotate(180deg);
-    opacity: .65;
-  }
-  85% {
-    opacity: .4;
-  }
-  100% {
-    transform: translate(-30px, 110vh) rotate(360deg);
-    opacity: 0;
-  }
-}
-
-/* 움직임 최소화 설정 지원 */
-@media (prefers-reduced-motion: reduce) {
-  #cinemaEffects {
-    display: none;
-  }
-
-  .hero-top,
-  .hero-title,
-  .hero-frame,
-  .hero-photo img,
-  .hero-bottom {
-    animation: none !important;
-  }
-}
-
-
-
-
 /* 한글 명조체 */
 @font-face {
   font-family: 'MaruBuri';
@@ -1056,11 +898,11 @@ body.full-gallery-open {
 }
 html, body { background: #efede8; color: var(--ink); }
 html.wedding-preload, html.wedding-preload body {
-  background: var(--paper) var(--paper-grain) !important;
+  background: var(--paper) !important;
 }
 body { font-family: 'Pretendard', 'DM Sans', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
 main {
-  background: var(--paper) var(--paper-grain);
+  background: var(--paper);
   box-shadow: 0 10px 55px #302b2714;
 }
 section { padding: 76px 28px; }
@@ -1094,7 +936,7 @@ h2 { color: var(--ink); font-size: clamp(43px, 11vw, 57px); }
 }
 .hero-title em { color: var(--accent); font-style: italic; font-weight: 500; }
 .hero-frame {
-  background: var(--paper-white) var(--paper-grain); border: 1px solid #ded6c9;
+  background: var(--paper-white); border: 1px solid #ded6c9;
   width: min(82%, 320px); padding: 8px; transform: none;
   box-shadow: 0 11px 28px #31292017;
 }
@@ -1155,7 +997,7 @@ h2 { color: var(--ink); font-size: clamp(43px, 11vw, 57px); }
 .account-item button { background: #fffefa; }
 .closing h2 { color: var(--accent); font-family: var(--serif); font-style: italic;
   font-size: clamp(50px, 13vw, 69px); line-height: 1.03; }
-#weddingFullGallery { background: var(--paper) var(--paper-grain); color: var(--ink); }
+#weddingFullGallery { background: var(--paper); color: var(--ink); }
 .wfg-header { background: var(--paper); border-bottom: 1px solid var(--rule); }
 .wfg-kicker, .wfg-subtitle, .wfg-count { color: var(--accent); }
 .wfg-close, .wfg-title { color: var(--ink); }
@@ -1171,7 +1013,7 @@ h2 { color: var(--ink); font-size: clamp(43px, 11vw, 57px); }
 .cinema-petal { background: linear-gradient(135deg,#e5ddcf,#cabcaa); box-shadow: none; }
 #cinemaEffects { opacity: .26; }
 @media (max-width: 500px) {
-  html, body { background: var(--paper) var(--paper-grain); }
+  html, body { background: var(--paper); }
   main { box-shadow: none; }
 }
 @media (max-width: 360px) {
@@ -1185,172 +1027,189 @@ h2 { color: var(--ink); font-size: clamp(43px, 11vw, 57px); }
   .hero-photo img, .hero-bottom, .hero-top { animation: none !important; }
 }
 
-/* WEDDING2 — cotton paper and translucent vellum gatefold */
+
+/* Wedding2 — soft vellum and restrained stationery */
 :root {
-  --paper: #fdfcf9;
-  --paper-white: #fffefa;
-  /* Multi-scale paper grain: uneven cotton fibres and shallow embossed relief. */
-  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.065 .13' numOctaves='4' seed='8' stitchTiles='stitch' result='height'/%3E%3CfeDiffuseLighting in='height' surfaceScale='2.7' diffuseConstant='1' lighting-color='%23fffdf8'%3E%3CfeDistantLight azimuth='225' elevation='48'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.44 .68' numOctaves='3' seed='12' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)' opacity='.26'/%3E%3Crect width='240' height='240' filter='url(%23g)' opacity='.12'/%3E%3C/svg%3E");
+  --paper: #ffffff;
+  --paper-white: #ffffff;
+  /* Low-contrast cotton relief, confined to the cover. */
+  --cover-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cfilter id='r' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.074 .14' numOctaves='3' seed='8' stitchTiles='stitch' result='height'/%3E%3CfeDiffuseLighting in='height' surfaceScale='1.7' diffuseConstant='1' lighting-color='%23fffdf8'%3E%3CfeDistantLight azimuth='225' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.48 .64' numOctaves='2' seed='12' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23r)' opacity='.105'/%3E%3Crect width='240' height='240' filter='url(%23g)' opacity='.035'/%3E%3C/svg%3E");
 }
-html.wedding-preload, html.wedding-preload body { background: #fdfcf9 !important; }
-main { background-color: var(--paper); }
-html.envelope-locked, html.envelope-locked body { overflow: hidden; overscroll-behavior: none; }
-html.envelope-locked .hero-top, html.envelope-locked .hero-title .wedding-our,
-html.envelope-locked .hero-title em, html.envelope-locked .hero-frame,
-html.envelope-locked .hero-photo img, html.envelope-locked .hero-bottom {
-  animation-play-state: paused !important;
+html.wedding-preload, html.wedding-preload body { background: #f7f6f3 !important; }
+html.envelope-locked, html.envelope-locked body { overflow:hidden; overscroll-behavior:none; }
+html.envelope-locked #weddingMusicButton { visibility:hidden !important; }
+main { background:#fff; }
+.hero-frame { background:#fff; box-shadow:0 7px 20px #302b270b; }
+#weddingFullGallery { background:#fff; }
+.wfg-header { background:#fff; }
+.calendar-wrap,.venue-card,.rsvp-form,.account-panel { background:#fff; }
+/* The invitation itself stays steady; opening the vellum is the only decorative motion. */
+.hero-top,.hero-title,.hero-title .wedding-our,.hero-title em,.hero-frame,.hero-photo img,.hero-bottom,
+.reveal,.reveal.visible {
+  animation:none !important; transition:none !important; opacity:1 !important;
+  filter:none !important; clip-path:none !important; transform:none !important;
 }
-html.envelope-locked #weddingMusicButton, html.envelope-locked #cinemaEffects {
-  visibility: hidden !important;
-}
+.gallery .photo img,.gallery .photo:hover img { transition:none; transform:none; }
+#cinemaEffects { display:none !important; }
 .invitation-cover {
   --cover-ink:#3c3832;
-  position: relative; isolation: isolate; min-height: 100svh;
-  padding: max(18px, env(safe-area-inset-top)) 19px max(18px, env(safe-area-inset-bottom));
-  display: flex; align-items: stretch; justify-content: center;
-  background: #e9e7e1; color: var(--cover-ink); overflow: hidden;
+  position:relative; isolation:isolate; min-height:100svh;
+  padding:max(17px,env(safe-area-inset-top)) 19px max(17px,env(safe-area-inset-bottom));
+  display:flex; align-items:stretch; justify-content:center;
+  background:#eae9e5; color:var(--cover-ink); overflow:hidden;
 }
 .invitation-paper {
-  position: relative; isolation: isolate; display: grid;
-  grid-template-rows: auto 1fr auto 1fr auto auto;
-  align-items: center; justify-items: center; text-align: center;
-  width: 100%; min-height: calc(100svh - 36px);
-  padding: clamp(30px, 6vh, 64px) 25px 26px;
-  border-radius: 30px 30px 5px 5px;
-  background-color:#fffefa; background-image:var(--paper-grain);
-  border: 1px solid #f6f4ef; box-shadow: 0 10px 29px #42382b17;
+  position:relative; isolation:isolate; display:grid;
+  grid-template-rows:auto 1fr auto 1fr auto;
+  align-items:center; justify-items:center; text-align:center;
+  width:100%; min-height:calc(100svh - 34px);
+  padding:clamp(30px,6.7vh,68px) 23px 25px;
+  border-radius:24px 24px 4px 4px;
+  background-color:#fefdfb; background-image:var(--cover-grain);
+  border:1px solid #f7f6f3; box-shadow:0 7px 22px #42382b12;
 }
 .invitation-cover .cover-kicker {
-  margin: 0; color: #655e53; font-size: 10px; font-weight: 500;
-  letter-spacing: .27em; line-height: 1.8;
+  grid-row:1; margin:0; color:#6c675e;
+  font-size:10px; font-weight:500; letter-spacing:.24em; line-height:1.8;
 }
-.cover-names { align-self: center; margin: 28px 0 23px; }
+.cover-names { grid-row:2; align-self:center; margin:24px 0 20px; }
 .cover-person {
-  display: block; font-family: 'MaruBuri', 'Noto Serif KR', serif;
-  font-size: clamp(26px, 7.9vw, 36px); line-height: 1.5;
-  font-weight: 400; letter-spacing: .16em; padding-left: .16em;
+  display:block; font-family:'MaruBuri','Noto Serif KR',serif;
+  font-size:clamp(25px,7.6vw,34px); line-height:1.5;
+  font-weight:400; letter-spacing:.15em; padding-left:.15em;
 }
 .cover-amp {
-  display: block; color: #8e7d67; font-family: var(--serif);
-  font-style: italic; font-size: 30px; line-height: 1.1; margin: 9px 0;
+  display:block; color:#82735e; font-family:var(--serif);
+  font-style:italic; font-size:29px; line-height:1.15; margin:8px 0;
 }
 .cover-emblem {
-  height: 86px; width: 86px; display: grid; place-items: center;
-  border: 1px solid #937e65; border-radius: 50%;
-  font-family: var(--serif); letter-spacing: -.09em; color: #826951;
-  font-size: 34px; font-weight: 500;
+  grid-row:3; width:72px; height:72px; display:flex; align-items:center; justify-content:center;
+  border:1px solid #ae9d85; border-radius:50%;
+  font-family:var(--serif); letter-spacing:-.085em; color:#826951;
+  font-size:30px; font-weight:500;
 }
-.cover-emblem i { font-style: italic; font-weight: 400; margin-left: -2px; }
-.cover-details {
-  align-self: end; margin: 36px 0 17px; color: #474239;
-  font-size: 13px; line-height: 1.85;
-}
-.cover-date {
-  font-family: 'DM Sans', 'Pretendard', sans-serif; font-size: 14px;
-  font-weight: 500; letter-spacing: .13em; margin-bottom: 15px;
-  white-space: nowrap;
-}
-.cover-venue { font-family:'MaruBuri',serif; font-size: 15px; }
-.cover-hall { font-size: 12px; margin-top: 4px; color: #625d55; }
+.cover-emblem i { font-style:italic; font-weight:400; margin-left:-2px; }
+.cover-details { grid-row:4; align-self:end; margin:32px 0 19px; color:#474239; font-size:13px; line-height:1.85; }
+.cover-date { font-family:'DM Sans','Pretendard',sans-serif; font-size:14px; font-weight:500; letter-spacing:.12em; margin-bottom:13px; white-space:nowrap; }
+.cover-venue { font-family:'MaruBuri',serif; font-size:15px; }
+.cover-hall { font-size:12px; margin-top:4px; color:#625d55; }
 .cover-scroll {
-  margin: 12px 0 0; font-size: 12px; font-weight: 500; letter-spacing:.03em;
-  color: #675c4c; opacity:1; transition: opacity .4s;
+  grid-row:5; margin:0; min-height:44px; font-size:12px; font-weight:500;
+  letter-spacing:.02em; color:#675c4c; opacity:1; transition:opacity .45s;
 }
-.cover-scroll::after {
-  content:''; display:block; height:17px; width:1px; margin:9px auto 0;
-  background:linear-gradient(#a38a6b,transparent);
-}
+.cover-scroll::after { content:''; display:block; height:15px; width:1px; margin:8px auto 0; background:linear-gradient(#a38a6b,transparent); }
 html.envelope-locked .cover-scroll { opacity:0; }
 .vellum-wrap {
   position:absolute; inset:-1px; z-index:3; border-radius:inherit;
-  perspective:1100px; pointer-events:none;
+  perspective:1500px; pointer-events:none; overflow:visible;
 }
 .vellum-leaf {
-  position:absolute; top:0; bottom:0; width:50.15%;
+  position:absolute; top:0; bottom:0; width:50.13%;
   backface-visibility:hidden; -webkit-backface-visibility:hidden;
-  transition:transform .92s cubic-bezier(.22,.68,.22,1),opacity .72s .12s;
-  background:
-    linear-gradient(90deg,rgba(255,255,255,.66),rgba(255,255,255,.29) 45%,rgba(246,244,238,.53)),
-    var(--paper-grain);
-  box-shadow: inset 0 0 28px #fff8;
-  -webkit-backdrop-filter: blur(.8px); backdrop-filter: blur(.8px);
+  transform-style:preserve-3d; -webkit-transform-style:preserve-3d;
+  box-shadow:inset 0 0 20px #ffffff32;
+  /* Vellum has a clean, milky translucent surface; the paper beneath supplies the texture. */
+  background:linear-gradient(90deg,rgba(255,255,255,.46),rgba(255,255,255,.25) 63%,rgba(250,249,246,.38));
+  -webkit-backdrop-filter:blur(.55px); backdrop-filter:blur(.55px);
 }
 .vellum-left {
-  left:0; transform-origin:left center; border-radius:30px 0 0 5px;
-  border-right:1px solid rgba(150,139,122,.26);
+  left:0; z-index:2; transform-origin:left center;
+  border-radius:24px 0 0 4px; border-right:1px solid #aca3943b;
 }
 .vellum-right {
-  right:0; transform-origin:right center; border-radius:0 30px 5px 0;
-  border-left:1px solid rgba(255,255,255,.95);
-  background:linear-gradient(90deg,rgba(255,255,255,.76),rgba(255,255,255,.23) 22%,rgba(255,255,255,.48)),var(--paper-grain);
+  right:0; z-index:1; transform-origin:right center;
+  border-radius:0 24px 4px 0; border-left:1px solid #fff;
+  background:linear-gradient(90deg,rgba(255,255,255,.59),rgba(255,255,255,.23) 17%,rgba(255,255,255,.41));
 }
-.envelope-trigger {
-  position:absolute; inset:0; z-index:4; width:100%; height:100%;
-  border:0; background:transparent; padding:0; color:var(--cover-ink);
-  border-radius:inherit; cursor:pointer; touch-action:manipulation;
-  -webkit-tap-highlight-color:transparent;
-  display:grid; grid-template-rows: auto 1fr auto 1fr auto auto;
-  align-items:center; justify-items:center;
-  padding:clamp(30px, 6vh, 64px) 25px 26px;
-  transition:opacity .38s, visibility .38s;
-}
-.envelope-trigger:focus-visible { outline: 2px solid #826951; outline-offset:-7px; }
-.seal-position { grid-row:3; display:grid; place-items:center; position:relative; width:94px; height:86px; }
 .vellum-seal {
-  display:grid; place-items:center; position:relative; width:94px; height:91px;
-  border-radius: 47% 53% 50% 47% / 48% 51% 49% 52%;
-  background: radial-gradient(ellipse at 33% 28%,#fffefa 0%,#f6f2e9 31%,#e7e0d3 62%,#d3c9b8 93%);
-  box-shadow: 2px 5px 9px #554b363a, inset 1px 2px 4px #fff, inset -2px -3px 4px #a99a8450;
-  border:1px solid #e4dbce;
-  transform: rotate(-4deg);
+  position:absolute; left:100%; top:var(--seal-y,50%);
+  transform:translate(-50%,-50%) rotate(-3deg);
+  display:grid; place-items:center; width:80px; height:78px;
+  border-radius:48% 52% 50% 47% / 48% 51% 49% 52%;
+  background:radial-gradient(ellipse at 33% 22%,#fffefa 0%,#f7f4ec 48%,#e8e1d5 86%,#ded5c5 100%);
+  border:1px solid #e2dbcf;
+  box-shadow:1px 3px 6px #48402c24,inset 0 1px 2px #fff,inset -1px -1px 3px #aa998630;
 }
-.vellum-seal::before {
-  content:''; position:absolute; inset:8px;
-  border:1px solid #c6bba7; border-radius:50%; box-shadow:inset 0 1px 3px #baa98f44,0 1px 1px #fff;
-}
+.vellum-seal::before { content:''; position:absolute; inset:7px; border:1px solid #d1c5b1; border-radius:50%; box-shadow:0 1px 0 #fff8; }
 .seal-monogram {
-  position:relative; display:block; font-family:var(--serif); font-size:39px;
-  letter-spacing:-.12em; padding-right:.12em; font-weight:500; line-height:1;
-  color:#8b7c65; text-shadow:0 -1px 1px #b4a48e,1px 1px 0 #fffdfa;
+  position:relative; font-family:var(--serif); font-size:33px; font-weight:500;
+  line-height:1; letter-spacing:-.11em; padding-right:.11em; color:#8b7d65; text-shadow:0 1px 0 #fff;
 }
 .seal-monogram i { font-weight:400; font-style:italic; margin-left:-2px; }
+.envelope-trigger {
+  position:absolute; inset:0; z-index:4; width:100%; height:100%; border:0;
+  background:transparent; padding:0; color:var(--cover-ink);
+  border-radius:inherit; cursor:pointer; touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+.envelope-trigger:focus-visible { outline:2px solid #826951; outline-offset:-6px; }
 .envelope-hint {
-  grid-row:6; align-self:start; margin:0;
-  display:flex; align-items:center; justify-content:center;
-  min-height:46px; padding:9px 22px; border:1px solid #a3937b; border-radius:999px;
-  background:#fffdf8d9; color:#53493c; font-size:14px; font-weight:500;
-  letter-spacing:.04em; box-shadow:0 2px 6px #64583c12;
+  position:absolute; bottom:25px; left:50%; transform:translateX(-50%);
+  display:flex; justify-content:center; align-items:center;
+  min-height:44px; min-width:130px; padding:6px 16px;
+  color:#544d43; font-size:14px; font-weight:500; letter-spacing:.06em; white-space:nowrap;
+  text-decoration:underline; text-underline-offset:6px; text-decoration-color:#b4a58d;
+  transition:opacity .25s;
 }
-.invitation-paper.envelope-opening .vellum-left { transform:rotateY(-106deg); opacity:0; }
-.invitation-paper.envelope-opening .vellum-right { transform:rotateY(106deg); opacity:0; }
-.invitation-paper.envelope-opening .envelope-trigger { opacity:0; visibility:hidden; pointer-events:none; }
-.invitation-paper.envelope-opened .vellum-wrap, .invitation-paper.envelope-opened .envelope-trigger { display:none; }
-@media (min-width:600px) {
-  .invitation-cover { min-height:calc(100svh - 50px); }
-  .invitation-paper { min-height:calc(100svh - 86px); }
+.invitation-paper.envelope-opening .envelope-trigger { pointer-events:none; }
+.invitation-paper.envelope-opening .envelope-hint { opacity:0; }
+.invitation-paper.envelope-opening .vellum-left { animation:vellumLeft 1.55s cubic-bezier(.34,.03,.16,1) forwards; }
+.invitation-paper.envelope-opening .vellum-right { animation:vellumRight 1.55s cubic-bezier(.34,.03,.16,1) forwards; }
+@keyframes vellumLeft {
+  0% { transform:rotateY(0deg); opacity:1; }
+  25% { transform:rotateY(-17deg); opacity:1; }
+  73% { transform:rotateY(-74deg); opacity:1; }
+  100% { transform:rotateY(-89deg); opacity:0; }
 }
-@media (max-height:680px) {
-  .invitation-paper,.envelope-trigger { padding-top:24px; padding-bottom:20px; }
-  .cover-names { margin:15px 0; }
-  .cover-details { margin:24px 0 8px; }
-  .cover-scroll { margin-top:6px; }
+@keyframes vellumRight {
+  0% { transform:rotateY(0deg); opacity:1; }
+  25% { transform:rotateY(17deg); opacity:1; }
+  73% { transform:rotateY(74deg); opacity:1; }
+  100% { transform:rotateY(89deg); opacity:0; }
 }
-@media (max-width:360px) {
-  .invitation-cover { padding-left:12px; padding-right:12px; }
-  .invitation-paper,.envelope-trigger { padding-left:16px; padding-right:16px; }
-  .cover-date { font-size:12px; letter-spacing:.09em; }
-}
-@media (prefers-reduced-motion:reduce) {
-  .vellum-leaf,.envelope-trigger,.cover-scroll { transition:none !important; }
-}
+.invitation-paper.envelope-opened .vellum-wrap,.invitation-paper.envelope-opened .envelope-trigger { display:none; }
 
-.invitation-paper > .cover-kicker { grid-row:1; }
-.invitation-paper > .cover-names { grid-row:2; }
-.invitation-paper > .cover-emblem { grid-row:3; }
-.invitation-paper > .cover-details { grid-row:4; }
-.invitation-paper > .cover-scroll { grid-row:6; min-height:46px; }
-
-.envelope-trigger { display:block; }
-.seal-position { position:absolute; left:50%; top:var(--seal-y, 50%); transform:translate(-50%,-50%); }
-.envelope-hint { position:absolute; bottom:26px; left:50%; transform:translateX(-50%); white-space:nowrap; }
-@media (max-height:680px){.envelope-hint{bottom:20px}}
+/* Contact rows — no fake number, no visible number, only native phone/text links. */
+.contact-block { max-width:328px; margin:43px auto 0; color:#302b27; }
+.contact-heading { margin:0 0 17px; font-size:11px; letter-spacing:.24em; color:#826951; font-weight:500; }
+.contact-row {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:10px; padding:17px 2px; border-top:1px solid #e5dfd5;
+  text-align:left;
+}
+.contact-row:last-of-type { border-bottom:1px solid #e5dfd5; }
+.contact-person { display:grid; gap:4px; min-width:0; }
+.contact-role { font-size:11px; letter-spacing:.10em; color:#826951; }
+.contact-name { font-family:'MaruBuri',serif; font-size:19px; color:#302b27; font-weight:400; white-space:nowrap; }
+.contact-actions { display:flex; align-items:center; gap:10px; }
+.contact-action {
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  min-height:48px; padding:0 10px; border:1px solid #c6baa8; border-radius:25px;
+  text-decoration:none; background:#fff; color:#75624d; font-size:12px;
+  flex-shrink:0; -webkit-tap-highlight-color:transparent;
+}
+.contact-action svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round; }
+.contact-action:focus-visible { outline:2px solid #826951; outline-offset:2px; }
+.contact-action[aria-disabled="true"] { opacity:.62; cursor:default; }
+.contact-action:not([aria-disabled="true"]):active { background:#f6f3ed; }
+@media(max-width:360px){
+  .invitation-cover{padding-left:12px;padding-right:12px}
+  .invitation-paper{padding-left:16px;padding-right:16px}
+  .cover-date{font-size:12px;letter-spacing:.09em}
+  .contact-actions{gap:6px}
+  .contact-action{padding:0 8px}
+}
+@media(max-height:680px){
+  .invitation-paper{padding-top:24px;padding-bottom:19px}
+  .cover-names{margin:14px 0}
+  .cover-details{margin:21px 0 9px}
+  .envelope-hint{bottom:19px}
+}
+@media(min-width:600px){
+  .invitation-cover{min-height:calc(100svh - 50px)}
+  .invitation-paper{min-height:calc(100svh - 84px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .cover-scroll,.envelope-hint{transition:none!important}
+  .vellum-leaf{animation:none!important}
+}

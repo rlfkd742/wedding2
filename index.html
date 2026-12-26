@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <!-- WEDDING INITIAL LOADING FIX END -->
 
 
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fdfcf9"><title>Our Wedding Invitation</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>Our Wedding Invitation</title>
 <!-- WEDDING SHARE PREVIEW START -->
 
 <meta property="og:type" content="website">
@@ -79,18 +79,17 @@ href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/
     </div>
     <div class="cover-scroll">아래로 내려 초대장을 확인하세요</div>
     <div class="vellum-wrap" id="vellumWrap" aria-hidden="true">
-      <div class="vellum-leaf vellum-left"></div>
+      <div class="vellum-leaf vellum-left"><span class="vellum-seal"><span class="seal-monogram">K<i>J</i></span></span></div>
       <div class="vellum-leaf vellum-right"></div>
     </div>
     <button type="button" class="envelope-trigger" id="envelopeTrigger" aria-label="초대장 열기">
-      <span class="seal-position" aria-hidden="true"><span class="vellum-seal"><span class="seal-monogram">K<i>J</i></span></span></span>
       <span class="envelope-hint">초대장 열기</span>
     </button>
   </div>
 </section>
 
 <section class="hero"><div class="hero-top"><span>THE WEDDING INVITATION</span><span>✦</span></div><div><h1 class="hero-title serif">Our<br><em>Wedding.</em></h1><div class="hero-frame"><div class="photo hero-photo" data-photo="main.jpg"><span class="photo-label">YOUR WEDDING PHOTO<br>photos/main.jpg</span></div></div></div><div class="hero-bottom"><p class="hero-names" id="names"></p><div class="hero-date" id="heroDate"></div><div class="scroll-cue">SCROLL TO EXPLORE</div></div></section>
-<section class="intro"><div class="reveal"><div class="kicker">A LOVE STORY</div><div class="symbol">❦</div><h2 class="serif">Together,<br>always.</h2><div class="hairline"></div><p id="message"></p><div class="hairline"></div><div class="quote serif">With love, we invite you.</div></div></section>
+<section class="intro"><div class="reveal"><div class="kicker">A LOVE STORY</div><div class="symbol">❦</div><h2 class="serif">Together,<br>always.</h2><div class="hairline"></div><p id="message"></p><div class="hairline"></div><div class="quote serif">With love, we invite you.</div><div class="contact-block" aria-label="신랑 신부 연락처"><div class="contact-heading">CONTACT</div><div class="contact-row"><div class="contact-person"><span class="contact-role">신랑</span><strong class="contact-name" id="groomContactName">홍기랑</strong></div><div class="contact-actions"><a class="contact-action" id="groomCall" aria-disabled="true" aria-label="신랑 전화" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A18.1 18.1 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.9l-1.3 1.3a14 14 0 0 0 5.4 5.4l1.3-1.3a2 2 0 0 1 1.9-.6l3 .5a2 2 0 0 1 1.7 2Z"/></svg><span>전화</span></a><a class="contact-action" id="groomText" aria-disabled="true" aria-label="신랑 문자" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H5l-2 1.5V13a8.5 8.5 0 0 1 8.5-8.5h1a8.5 8.5 0 0 1 8.5 7Z"/><path d="M8 12h8"/></svg><span>문자</span></a></div></div><div class="contact-row"><div class="contact-person"><span class="contact-role">신부</span><strong class="contact-name" id="brideContactName">김진희</strong></div><div class="contact-actions"><a class="contact-action" id="brideCall" aria-disabled="true" aria-label="신부 전화" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A18.1 18.1 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.9l-1.3 1.3a14 14 0 0 0 5.4 5.4l1.3-1.3a2 2 0 0 1 1.9-.6l3 .5a2 2 0 0 1 1.7 2Z"/></svg><span>전화</span></a><a class="contact-action" id="brideText" aria-disabled="true" aria-label="신부 문자" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H5l-2 1.5V13a8.5 8.5 0 0 1 8.5-8.5h1a8.5 8.5 0 0 1 8.5 7Z"/><path d="M8 12h8"/></svg><span>문자</span></a></div></div></div></div></section>
 <section class="date-section"><div class="reveal"><div class="kicker">SAVE THE DATE</div><div class="date-numeral" id="bigDate"></div><div class="date-year" id="year"></div><div class="date-detail" id="dateDetails"></div><div class="calendar-wrap"><div class="calendar-month" id="calendarMonth"></div><div class="calendar" id="calendar"></div></div><div class="countdown" id="countdown"></div></div></section>
 
   <section class="gallery-section">
@@ -543,88 +542,7 @@ const rsvp=$('rsvpForm'),countField=$('guestCountField'),status=$('rsvpStatus'),
 rsvp.addEventListener('submit',async e=>{e.preventDefault();if(!rsvp.reportValidity())return;if(!RSVP_SCRIPT_URL.startsWith('https://script.google.com/macros/s/')||!RSVP_SCRIPT_URL.endsWith('/exec')){status.textContent='아직 참석 접수 기능이 연결되지 않았습니다. 관리자에게 알려주세요.';return}const attendance=rsvp.elements.attendance.value,params=new URLSearchParams({side:rsvp.elements.side.value,attendance,name:$('guestName').value.trim(),count:attendance==='참석'?$('guestCount').value:'0'});if(!params.get('name')){status.textContent='성함을 입력해 주세요.';return}submit.disabled=true;status.textContent='참석 정보를 전송하고 있습니다...';try{await fetch(RSVP_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:params.toString()});status.textContent='전송 요청이 완료되었습니다. 최종 저장 여부는 담당자에게 확인해 주세요.';rsvp.reset();syncAttendance()}catch(err){status.textContent='전송하지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.'}finally{submit.disabled=false}});
 })();
 </script>
-<!-- CINEMATIC WEDDING EFFECT START -->
 
-
-
-<div id="cinemaEffects" aria-hidden="true">
-  <div id="goldLayer"></div>
-  <div id="petalLayer"></div>
-</div>
-
-<script>
-(function () {
-
-  const gold = document.getElementById('goldLayer');
-  const petals = document.getElementById('petalLayer');
-
-  /* 골드 파티클 생성 */
-  for (let i = 0; i < 32; i++) {
-    const particle = document.createElement('span');
-    const size = 1 + Math.random() * 2.5;
-
-    particle.className = 'cinema-gold';
-    particle.style.left = Math.random() * 100 + '%';
-    particle.style.top = Math.random() * 100 + '%';
-    particle.style.width = size + 'px';
-    particle.style.height = size + 'px';
-    particle.style.animationDuration =
-      (9 + Math.random() * 12) + 's';
-    particle.style.animationDelay =
-      (-Math.random() * 20) + 's';
-
-    gold.appendChild(particle);
-  }
-
-  /* 아이보리 꽃잎 생성 */
-  for (let i = 0; i < 10; i++) {
-    const petal = document.createElement('span');
-    const size = 5 + Math.random() * 7;
-
-    petal.className = 'cinema-petal';
-    petal.style.left = Math.random() * 100 + '%';
-    petal.style.width = size + 'px';
-    petal.style.height = size * 1.5 + 'px';
-    petal.style.animationDuration =
-      (14 + Math.random() * 12) + 's';
-    petal.style.animationDelay =
-      (-Math.random() * 25) + 's';
-
-    petals.appendChild(petal);
-  }
-
-  /* 스크롤에 따른 배경 효과 전환 */
-  function updateCinema() {
-    const scrollMax =
-      document.documentElement.scrollHeight -
-      window.innerHeight;
-
-    const progress =
-      scrollMax > 0 ? window.scrollY / scrollMax : 0;
-
-    const transition = Math.max(
-      0,
-      Math.min(1, (progress - 0.35) / 0.35)
-    );
-
-    gold.style.opacity = 1 - transition;
-    petals.style.opacity = transition;
-  }
-
-  window.addEventListener(
-    'scroll',
-    updateCinema,
-    { passive: true }
-  );
-
-  window.addEventListener('resize', updateCinema);
-
-  updateCinema();
-
-})();
-</script>
-
-<!-- CINEMATIC WEDDING EFFECT END -->
 
 <!-- WEDDING TYPOGRAPHY START -->
 
@@ -1228,8 +1146,10 @@ rsvp.addEventListener('submit',async e=>{e.preventDefault();if(!rsvp.reportValid
   if ('ResizeObserver' in window) new ResizeObserver(positionSeal).observe(paper);
   const followingSections = [...document.querySelectorAll('main > section')].filter(el => el !== cover);
   followingSections.forEach(el => { el.inert = true; });
-  let opening = false;
+  let opening = false, finished = false;
   function finish() {
+    if (finished) return;
+    finished = true;
     paper.classList.add('envelope-opened');
     root.classList.remove('envelope-locked');
     followingSections.forEach(el => { el.inert = false; });
@@ -1246,8 +1166,38 @@ rsvp.addEventListener('submit',async e=>{e.preventDefault();if(!rsvp.reportValid
     paper.classList.add('envelope-opening');
     trigger.disabled = true;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
-    else setTimeout(finish, 930);
+    else {
+      paper.querySelector('.vellum-left').addEventListener('animationend', finish, {once:true});
+      setTimeout(finish, 1650);
+    }
   }, {once:true});
+})();
+</script>
+
+
+<script>
+(function () {
+  const c = window.WEDDING_CONFIG || {};
+  for (const role of ['groom','bride']) {
+    const name = c[role+'Name'] || (role === 'groom' ? '신랑' : '신부');
+    const raw = String(c[role+'Phone'] || '').trim();
+    const number = raw.replace(/[\s()-]/g,'');
+    const valid = /^(?:\+82[1-9]\d{7,9}|0[1-9]\d{7,9})$/.test(number);
+    document.getElementById(role+'ContactName').textContent = name;
+    for (const [id,scheme,label] of [['Call','tel','전화'],['Text','sms','문자']]) {
+      const link = document.getElementById(role+id);
+      link.setAttribute('aria-label', name+' '+label);
+      if (valid) {
+        link.href = scheme+':'+number;
+        link.removeAttribute('aria-disabled');
+        link.removeAttribute('tabindex');
+      } else {
+        link.removeAttribute('href');
+        link.setAttribute('aria-disabled','true');
+        link.setAttribute('tabindex','-1');
+      }
+    }
+  }
 })();
 </script>
 
